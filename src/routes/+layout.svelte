@@ -3,7 +3,6 @@
 	import { page } from '$app/state';
 	import { asset, resolve } from '$app/paths';
 	import { navLinks, personalInfo, projects } from '$lib/constants';
-	import favicon from '$lib/assets/favicon.svg';
 	import DownloadCV from '$lib/components/DownloadCV.svelte';
 	import Contact from '$lib/components/Contact.svelte';
 	import CaseStudy from '$lib/components/CaseStudy.svelte';
@@ -29,7 +28,9 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" href={asset('/favicon.ico')} sizes="48x48" />
+	<link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" sizes="any" />
+	<link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
 	<link
 		rel="preload"
 		href={asset('/cima/fonts/instrument-sans.woff2')}

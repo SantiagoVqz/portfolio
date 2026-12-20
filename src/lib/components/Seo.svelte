@@ -29,7 +29,7 @@
 		description,
 		path = '/',
 		keywords = [],
-		image = '/memoji.png',
+		image = '/og.png',
 		type = 'website',
 		article,
 		jsonLd,
@@ -67,6 +67,10 @@
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:image" content={absImage} />
+	{#if image.endsWith('/og.png')}
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+	{/if}
 	<meta property="og:image:alt" content={`${title} — social preview`} />
 	<meta property="og:site_name" content="Santiago Vázquez Villarreal" />
 	<meta property="og:locale" content="en_US" />
@@ -82,7 +86,7 @@
 	{/if}
 
 	<!-- Twitter -->
-	<meta name="twitter:card" content={type === 'article' ? 'summary_large_image' : 'summary'} />
+	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:url" content={canonical} />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
