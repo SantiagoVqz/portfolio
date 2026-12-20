@@ -1,0 +1,174 @@
+:root {
+	--body: 'Familjen Grotesk', sans-serif;
+	--width: min(89%, 1320px);
+	--bg: #fff;
+	--blue: #1445df;
+}
+.sky {
+	background: var(--blue);
+	color: white;
+}
+.sky header {
+	gap: 3rem;
+}
+.sky .brand path {
+	stroke: white;
+}
+.sky .brand circle {
+	fill: white;
+}
+.sky .contact {
+	border-color: #ffffff85;
+}
+.sky a:hover,
+.sky button:hover {
+	color: #dae9ff;
+}
+.lead {
+	padding: clamp(1.5rem, 2.6vw, 3rem) 0 4.25rem;
+}
+.prints {
+	display: flex;
+	align-items: end;
+	gap: 1.8%;
+	width: 100%;
+}
+.prints button {
+	flex: 1;
+	min-width: 0;
+	position: relative;
+}
+.prints button[aria-pressed='true'] {
+	flex: 2.92;
+	cursor: default;
+}
+.prints .mountain {
+	display: block;
+	width: 100%;
+	filter: grayscale(1) invert(1) brightness(1.3);
+}
+.prints [data-print='home'] {
+	mix-blend-mode: screen;
+}
+.prints .photo {
+	aspect-ratio: 1.666;
+	border-radius: 5px;
+}
+.prints button[aria-pressed='false']:hover .photo {
+	outline: 2px solid white;
+	outline-offset: 4px;
+}
+.caption {
+	display: grid;
+	grid-template-columns: 1.5fr 1fr;
+	gap: 6%;
+	margin-top: clamp(1.75rem, 3.5vw, 3.5rem);
+	align-items: center;
+}
+h1.ts-title {
+	font-size: min(7.95vw, 7.6rem);
+	line-height: 0.91;
+	letter-spacing: -0.035em;
+	max-width: 7em;
+}
+#selection {
+	font-size: clamp(1.2rem, 1.6vw, 1.55rem);
+	line-height: 1.37;
+	letter-spacing: -0.015em;
+	text-wrap: pretty;
+}
+#selection .ts-button {
+	background: #fff;
+	color: var(--blue);
+}
+#selection .ts-button:hover {
+	background: #edf4ff;
+	color: #071347;
+}
+.sky .actions {
+	margin-top: 1.5rem;
+}
+.work {
+	border: none;
+}
+.pair {
+	display: grid;
+	grid-template-columns: 1.2fr 1fr;
+	align-items: start;
+	gap: 2.3rem;
+	text-align: left;
+}
+.pair .photo {
+	margin-bottom: 1.3rem;
+}
+.pair strong {
+	display: block;
+	font-size: 1.8rem;
+	letter-spacing: -0.03em;
+}
+.pair button > span:last-child {
+	font-size: 1.1rem;
+	color: var(--muted);
+}
+h2,
+h3,
+.email {
+	font-family: 'Bricolage Grotesque', sans-serif;
+}
+@media (max-width: 940px) {
+	.caption {
+		grid-template-columns: 1fr 1fr;
+		gap: 4%;
+	}
+	.sky .actions {
+		gap: 1rem;
+	}
+}
+@media (max-width: 730px) {
+	.sky header {
+		gap: 0;
+	}
+	.sky .contact {
+		color: white;
+	}
+	.lead {
+		padding: 1.9rem 0 2.75rem;
+	}
+	.prints {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.75rem;
+	}
+	.prints button[aria-pressed='true'] {
+		grid-column: 1/-1;
+		grid-row: 1;
+	}
+	.prints button[aria-pressed='false'] {
+		width: 28vw;
+	}
+	.prints button[aria-pressed='false']:first-child,
+	.prints button[aria-pressed='false']:nth-child(2):has(+ [aria-pressed='false']) {
+		justify-self: end;
+	}
+	.caption {
+		grid-template-columns: 1fr;
+		gap: 1.1rem;
+		margin-top: 2.15rem;
+	}
+	h1.ts-title {
+		font-size: 10.25vw;
+		max-width: none;
+		line-height: 1.05;
+	}
+	#selection {
+		font-size: 1.13rem;
+		max-width: 28em;
+	}
+	.pair {
+		grid-template-columns: 1fr;
+		gap: 2.2rem;
+	}
+	.pair .photo {
+		margin-bottom: 0.7rem;
+	}
+}

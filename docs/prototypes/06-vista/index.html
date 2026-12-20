@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Santiago Vázquez · Vista</title>
+		<link rel="stylesheet" href="../04-ridgeline/font.css" />
+		<link rel="stylesheet" href="../shared/base.css" />
+		<link rel="stylesheet" href="../shared/hybrids.css" />
+		<link rel="stylesheet" href="style.css" />
+		<script defer src="../01-monterrey/content.js"></script>
+		<script defer src="../shared/work.js"></script>
+		<script defer src="../shared/hybrids.js"></script>
+	</head>
+	<body id="top" class="vista">
+		<a href="#main" class="skip">Skip to content</a>
+		<header class="wrap">
+			<a class="brand" href="#top" aria-label="Santiago Vázquez home">
+				<svg width="54" height="34" viewBox="0 0 64 40">
+					<path
+						d="M31 7H14C4 7 4 20 13 20H22C31 20 31 33 21 33H3M28 3L42 34L58 3"
+						fill="none"
+						stroke="#12151a"
+						stroke-width="7"
+						stroke-linejoin="round"
+					/>
+					<circle cx="57" cy="32" r="4.6" fill="#204cf4" />
+				</svg>
+			</a>
+			<nav aria-label="Portfolio">
+				<a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a>
+			</nav>
+			<a class="contact" href="#contact">Contact</a>
+		</header>
+		<main id="main">
+			<section class="wrap lead">
+				<h1 class="ts-title">Santiago Vázquez<span>.</span></h1>
+				<div class="profile">
+					<div class="bio">
+						<strong>Full-stack engineer in Monterrey, Mexico.</strong>
+						<p>
+							I build the player app for football academies at
+							<button data-project="level8">Level8</button>. I also founded
+							<button data-project="knot">Knot</button>, a wedding planner in English and Spanish.
+						</p>
+						<div class="actions">
+							<a class="ts-button" href="mailto:santiago.vqz@gmail.com">Get in touch</a
+							><a
+								class="inline-link"
+								href="../../../static/resume.pdf"
+								download="Santiago-Vazquez-CV.pdf"
+							>
+								<svg
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									stroke-width="1.75"
+									fill="none"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+								>Download CV</a
+							>
+						</div>
+					</div>
+					<figure>
+						<img
+							class="mountain"
+							src="../01-monterrey/assets/monterrey.webp"
+							width="1400"
+							height="840"
+							alt="Blue print of the mountains of Monterrey"
+						/>
+					</figure>
+				</div>
+			</section>
+			<section id="work" class="wrap work block">
+				<div class="section-head">
+					<h2>Selected work</h2>
+					<button class="allwork" aria-controls="other" aria-expanded="false">
+						All projects <span>+</span>
+					</button>
+				</div>
+				<div class="pair">
+					<button data-project="level8">
+						<span class="photo level8" aria-hidden="true"
+							><img class="back" src="../01-monterrey/assets/level8.jpg" alt="" /><img
+								class="wordmark"
+								src="../01-monterrey/assets/level8.svg"
+								alt="" /></span
+						><strong
+							>Level8
+							<svg
+								aria-hidden="true"
+								width="20"
+								height="20"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+								stroke-width="2"
+								fill="none"
+							>
+								<path d="M5 19 19 5 M5 5h14v14" /></svg></strong
+						><span class="desc"
+							>I build the iOS and Android app that players at French football academies use to
+							check in and track their progress.</span
+						>
+					</button>
+					<button data-project="knot">
+						<span class="photo knot" aria-hidden="true"
+							><img class="back" src="../01-monterrey/assets/knot.jpg" alt="" /><span
+								class="knot-logo"
+								>Knot</span
+							></span
+						><strong
+							>Knot
+							<svg
+								aria-hidden="true"
+								width="20"
+								height="20"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+								stroke-width="2"
+								fill="none"
+							>
+								<path d="M5 19 19 5 M5 5h14v14" /></svg></strong
+						><span class="desc"
+							>I founded a bilingual wedding planner. Couples can send WhatsApp invitations and
+							track RSVPs for each event.</span
+						>
+					</button>
+				</div>
+				<div id="other" hidden>
+					<h3>More projects</h3>
+					<div data-list="cityfront,vvf,coppel,inkwell,tonta"></div>
+				</div>
+			</section>
+			<div class="career">
+				<section class="wrap block" id="experience">
+					<div class="section-head">
+						<h2>Experience</h2>
+						<a href="../../../static/resume.pdf" download>Download CV</a>
+					</div>
+					<div class="feature-switch" role="group" aria-label="Select employer"></div>
+					<div id="roles"></div>
+				</section>
+			</div>
+			<section id="skills" class="wrap block">
+				<h2>Technical skills</h2>
+				<div class="tools">
+					<div>
+						<svg
+							width="31"
+							height="31"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							fill="none"
+							aria-hidden="true"
+						>
+							<path d="M3 5h18v14H3z M3 9h18M7 7h.2M10 7h.2M10 12l-2 2 2 2M14 12l2 2-2 2" />
+						</svg>
+						<h3>Web & mobile</h3>
+						<p>TypeScript, SvelteKit, React, Next.js, React Native, Capacitor</p>
+					</div>
+					<div>
+						<svg
+							width="31"
+							height="31"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							fill="none"
+							aria-hidden="true"
+						>
+							<path d="M4 6c0-5 16-5 16 0S4 11 4 6 M4 6v12c0 5 16 5 16 0V6M4 12c0 5 16 5 16 0" />
+						</svg>
+						<h3>Backend & data</h3>
+						<p>Python, FastAPI, NestJS, PostgreSQL, Supabase</p>
+					</div>
+					<div>
+						<svg
+							width="31"
+							height="31"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							fill="none"
+							aria-hidden="true"
+						>
+							<path d="M4 12l8-9 8 9-8 9z M4 12h16 M12 3v18 M2 5h3M19 19h3" />
+						</svg>
+						<h3>Applied AI</h3>
+						<p>OpenAI API, function calling, retrieval-augmented generation, pgvector</p>
+					</div>
+					<div>
+						<svg
+							width="31"
+							height="31"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							fill="none"
+							aria-hidden="true"
+						>
+							<path d="M3 13h4l3-8 4 14 3-9 2 3h2" />
+						</svg>
+						<h3>Testing & delivery</h3>
+						<p>Playwright, pytest, Vitest, Docker, GitHub Actions, Sentry</p>
+					</div>
+				</div>
+			</section>
+			<section class="wrap studio block" id="studio">
+				<img src="../shared/print/rings.jpg" alt="" loading="lazy" />
+				<div>
+					<h2>Building Knot</h2>
+					<p>
+						A guest might come to the ceremony but miss the reception. I built Knot around a shared
+						guest list and separate RSVPs for each event.
+					</p>
+					<p>We’re a team of three. Knot is live in public alpha.</p>
+					<a href="https://knot.tonta.mx/en/" class="text-link">Visit Knot</a>
+				</div>
+			</section>
+			<section class="wrap block" id="writing">
+				<div class="section-head">
+					<h2>Selected writing</h2>
+					<a href="https://santiagovqz.com/blog"
+						>All posts
+						<svg
+							aria-hidden="true"
+							width="20"
+							height="20"
+							viewBox="0 0 24 24"
+							stroke="currentColor"
+							stroke-width="2"
+							fill="none"
+						>
+							<path d="M5 19 19 5 M5 5h14v14" /></svg
+					></a>
+				</div>
+				<div class="essays">
+					<a href="https://santiagovqz.com/blog/ai-hardware-story-splitting"
+						><img src="../../../static/blog/servers.png" alt="" loading="lazy" />
+						<div>
+							<time>Jun 1, 2026</time>
+							<h3>AI’s Hardware Story Is Splitting in Two Directions</h3>
+						</div></a
+					><a href="https://santiagovqz.com/blog/expertise-tax-going-unpaid"
+						><img src="../../../static/blog/expertise-tax.png" alt="" loading="lazy" />
+						<div>
+							<time>May 29, 2026</time>
+							<h3>The Expertise Tax Is Going Unpaid</h3>
+						</div></a
+					>
+				</div>
+			</section>
+			<section class="wrap local block">
+				<div class="home-art">
+					<figure>
+						<img
+							class="mountain"
+							src="../01-monterrey/assets/monterrey.webp"
+							width="1400"
+							height="840"
+							alt="Blue print of the mountains of Monterrey"
+						/>
+					</figure>
+				</div>
+				<div>
+					<h2>Based in Monterrey</h2>
+					<p>
+						I studied Innovation and Development Engineering at Tecnológico de Monterrey and spent a
+						semester at IÉSEG in Lille, France. I speak Spanish, English, and French.
+					</p>
+				</div>
+			</section>
+			<div class="closing">
+				<div class="wrap">
+					<section class="contact-area block" id="contact">
+						<h2>Get in touch</h2>
+						<a class="email" href="mailto:santiago.vqz@gmail.com">santiago.vqz@gmail.com</a>
+						<div class="actions">
+							<a href="https://github.com/SantivqzV">GitHub</a
+							><a href="https://www.linkedin.com/in/santiagovqzv/">LinkedIn</a
+							><a
+								class="inline-link"
+								href="../../../static/resume.pdf"
+								download="Santiago-Vazquez-CV.pdf"
+							>
+								<svg
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									stroke-width="1.75"
+									fill="none"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+								>Download CV</a
+							>
+						</div>
+					</section>
+					<footer>© 2026 Santiago Vázquez Villarreal <a href="#top">Back to top</a></footer>
+				</div>
+			</div>
+		</main>
+		<dialog aria-labelledby="case-title">
+			<form method="dialog">
+				<button aria-label="Close case study">Close <span aria-hidden="true">×</span></button>
+			</form>
+			<article></article>
+		</dialog>
+	</body>
+</html>

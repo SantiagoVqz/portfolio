@@ -9,24 +9,21 @@
 
 import AskEchoImage from '$lib/assets/projects/askEcho/Screenshot 2026-04-06 at 21.34.06.png';
 import KnotImage from '$lib/assets/projects/Knot/Knot.jpeg';
-import PiggySite1 from '$lib/assets/projects/piggy/site-01.png';
-import PiggySite2 from '$lib/assets/projects/piggy/site-02.png';
-import PiggySite3 from '$lib/assets/projects/piggy/site-03.png';
 import Tonta01 from '$lib/assets/projects/tonta/tonta-01.png';
 import Tonta02 from '$lib/assets/projects/tonta/tonta-02.png';
 import Tonta03 from '$lib/assets/projects/tonta/tonta-03.png';
 
 export const personalInfo = {
 	name: 'Santiago Vázquez Villarreal',
-	shortName: 'Santiago Vazquez',
+	shortName: 'Santiago Vázquez',
 	title: 'Full-Stack Engineer',
-	location: 'Monterrey, NL, MX',
+	location: 'Monterrey, Mexico',
 	locationShort: 'Monterrey, MX',
-	availability: 'Open to Remote',
+	employer: 'Level8',
 	phone: '+52 81 1778 7532',
 	email: 'santiago.vqz@gmail.com',
 	social: {
-		github: 'https://github.com/SantiagoVqz',
+		github: 'https://github.com/SantivqzV',
 		linkedin: 'https://www.linkedin.com/in/santiagovqzv/'
 	}
 } as const;
@@ -36,15 +33,11 @@ export const personalInfo = {
 // ============================================
 
 export const professionalProfile = {
-	tagline:
-		'I build products that scale—from municipal AI systems serving cities across the U.S. to IoT fulfillment solutions for major retailers.',
-	bio: [
-		"I'm a Full-Stack Engineer with a proven track record of leading development on multi-tenant applications and reducing deployment times by 80%+.",
-		'Currently at CityFront AI, I lead development of 4 client-facing applications—including mobile apps, web dashboards, and an enterprise chat widget serving municipal clients across the U.S.',
-		'I studied Innovation Engineering at Tecnológico de Monterrey and spent a semester at IÉSEG School of Management in France, where I deepened my understanding of business strategy and international markets.'
-	],
-	headline:
-		'Full-Stack Engineer specializing in Serverless Architectures and scalable web solutions. Proven track record of leading development on multi-tenant applications and reducing client deployment times by 80%+. Deep expertise in Next.js, SvelteKit, and Cloud Native development, combining strong architectural decision-making with hands-on product ownership.'
+	tagline: 'I build the player app at Level8.',
+	intro:
+		'At football academies in France, players use it to check in with coaches and track their progress.',
+	bio: 'Before Level8, I built software for city governments at CityFront AI. Our four apps served more than 4,000 residents across the US.',
+	headline: 'I work primarily in TypeScript and Python, using SvelteKit, FastAPI, and PostgreSQL.'
 } as const;
 
 // ============================================
@@ -54,59 +47,72 @@ export const professionalProfile = {
 export interface Skill {
 	name: string;
 	category:
-	| 'Framework'
-	| 'Language'
-	| 'Cloud'
-	| 'Backend'
-	| 'Mobile'
-	| 'Testing'
-	| 'Motion'
-	| 'DevOps'
-	| 'Database';
+		| 'Framework'
+		| 'Language'
+		| 'Cloud'
+		| 'Backend'
+		| 'Mobile'
+		| 'Testing'
+		| 'AI'
+		| 'DevOps'
+		| 'Database';
 	size: 'large' | 'medium' | 'small';
 	icon: string;
 	color: string;
 }
 
 export const technicalSkills: Skill[] = [
-	// Large - Primary expertise
+	{ name: 'TypeScript', category: 'Language', size: 'large', icon: 'TS', color: '#3178C6' },
+	{ name: 'Python', category: 'Language', size: 'large', icon: 'Py', color: '#3776AB' },
+	{ name: 'SQL', category: 'Language', size: 'medium', icon: 'SQL', color: '#4169E1' },
+	{ name: 'C/C++', category: 'Language', size: 'small', icon: 'C', color: '#00599C' },
 	{ name: 'SvelteKit', category: 'Framework', size: 'large', icon: '⚡', color: '#FF3E00' },
-	{ name: 'Next.js', category: 'Framework', size: 'large', icon: '▲', color: '#000000' },
-	// Medium - Strong proficiency
-	{ name: 'AWS', category: 'Cloud', size: 'medium', icon: '☁', color: '#FF9900' },
-	{ name: 'TypeScript', category: 'Language', size: 'medium', icon: 'TS', color: '#3178C6' },
+	{ name: 'React', category: 'Framework', size: 'medium', icon: '⚛', color: '#61DAFB' },
+	{ name: 'Next.js', category: 'Framework', size: 'medium', icon: '▲', color: '#000000' },
+	{ name: 'Capacitor', category: 'Mobile', size: 'large', icon: '⚡', color: '#119EFF' },
+	{ name: 'React Native', category: 'Mobile', size: 'medium', icon: '📱', color: '#61DAFB' },
+	{ name: 'FastAPI', category: 'Backend', size: 'large', icon: '🚀', color: '#009688' },
+	{ name: 'NestJS', category: 'Backend', size: 'medium', icon: 'N', color: '#E0234E' },
 	{ name: 'Node.js', category: 'Backend', size: 'medium', icon: '⬢', color: '#339933' },
-	{ name: 'Tailwind CSS', category: 'Framework', size: 'medium', icon: '❋', color: '#06B6D4' },
-	// Small - Supporting skills
-	{ name: 'Python', category: 'Language', size: 'small', icon: '🐍', color: '#3776AB' },
-	{ name: 'FastAPI', category: 'Backend', size: 'small', icon: '⚙', color: '#009688' },
-	{ name: 'React Native', category: 'Mobile', size: 'small', icon: '📱', color: '#61DAFB' },
-	{ name: 'PostgreSQL', category: 'Database', size: 'small', icon: '🐘', color: '#4169E1' },
-	{ name: 'Supabase', category: 'Database', size: 'small', icon: '◈', color: '#3FCF8E' },
-	{ name: 'Playwright', category: 'Testing', size: 'small', icon: '🎭', color: '#2EAD33' },
-	{ name: 'Jest', category: 'Testing', size: 'small', icon: '✓', color: '#C21325' },
-	{ name: 'Cloudflare', category: 'Cloud', size: 'small', icon: '⛅', color: '#F48120' },
-	{ name: 'AWS ECS', category: 'Cloud', size: 'small', icon: '▣', color: '#FF9900' },
-	{ name: 'Docker', category: 'DevOps', size: 'small', icon: '🐳', color: '#2496ED' },
-	{ name: 'pnpm', category: 'DevOps', size: 'small', icon: '⚡', color: '#F69220' },
-	{ name: 'npm', category: 'DevOps', size: 'small', icon: '▪', color: '#CB3837' },
-	{ name: 'GSAP', category: 'Motion', size: 'small', icon: '◐', color: '#88CE02' }
+	{ name: 'Django', category: 'Backend', size: 'small', icon: 'Dj', color: '#092E20' },
+	{ name: 'PostgreSQL', category: 'Database', size: 'large', icon: '🐘', color: '#4169E1' },
+	{ name: 'Supabase', category: 'Database', size: 'medium', icon: 'S', color: '#3FCF8E' },
+	{ name: 'pgvector', category: 'Database', size: 'medium', icon: '↗', color: '#4169E1' },
+	{ name: 'OpenAI API', category: 'AI', size: 'large', icon: '◎', color: '#36322F' },
+	{ name: 'Function calling', category: 'AI', size: 'medium', icon: 'ƒ', color: '#36322F' },
+	{ name: 'RAG', category: 'AI', size: 'medium', icon: '⌕', color: '#36322F' },
+	{ name: 'AWS', category: 'Cloud', size: 'medium', icon: '☁', color: '#FF9900' },
+	{ name: 'Cloudflare', category: 'Cloud', size: 'small', icon: '☁', color: '#F38020' },
+	{ name: 'Docker', category: 'DevOps', size: 'medium', icon: '🐳', color: '#2496ED' },
+	{ name: 'GitHub Actions', category: 'DevOps', size: 'medium', icon: '▶', color: '#2088FF' },
+	{ name: 'Sentry', category: 'DevOps', size: 'medium', icon: '△', color: '#362D59' },
+	{ name: 'Playwright', category: 'Testing', size: 'medium', icon: '🎭', color: '#2EAD33' },
+	{ name: 'Vitest', category: 'Testing', size: 'medium', icon: 'V', color: '#729B1B' },
+	{ name: 'pytest', category: 'Testing', size: 'medium', icon: '✓', color: '#3776AB' }
 ];
 
 export const skillCategories = {
 	frontend: [
-		'React.js',
-		'Next.js',
-		'SvelteKit',
-		'React Native',
 		'TypeScript',
+		'SvelteKit',
+		'React',
+		'Next.js',
 		'Tailwind CSS',
-		'Shadow DOM',
-		'GSAP'
+		'React Native',
+		'Capacitor'
 	],
-	backend: ['Python (FastAPI)', 'Node.js', 'C++', 'AWS (Lambda, DynamoDB, AppSync, ECS)', 'PostgreSQL', 'Supabase'],
-	tools: ['Vite', 'Playwright', 'Jest', 'pnpm', 'npm', 'Docker', 'Git/GitHub', 'CI/CD Pipelines', 'Cloudflare'],
-	methodologies: ['Agile (SCRUM)', 'Domain-Driven Design (DDD)', 'Product Lifecycle Management']
+	backend: ['Python', 'FastAPI', 'Node.js', 'NestJS', 'Django', 'SQL', 'PostgreSQL', 'pgvector'],
+	ai: ['OpenAI API', 'Function calling', 'Retrieval-augmented generation (RAG)'],
+	tools: [
+		'AWS',
+		'Docker',
+		'GitHub Actions',
+		'Cloudflare',
+		'Sentry',
+		'Playwright',
+		'Vitest',
+		'pytest'
+	]
 } as const;
 
 // ============================================
@@ -136,41 +142,58 @@ export interface Experience {
 	location: string;
 	locationType: 'Remote' | 'On-site' | 'Hybrid';
 	period: string;
+	summary: string;
+	projectId?: string;
 	highlights: string[];
 	technologies: string[];
 }
 
 export const experiences: Experience[] = [
 	{
+		company: personalInfo.employer,
+		role: 'Full-Stack Engineer',
+		location: 'Paris, France',
+		locationType: 'Remote',
+		period: 'Jul 2026 – Present',
+		projectId: 'level8',
+		summary:
+			'I own the player app for French football academies. I shipped versions 1.0 through 1.3 on iOS and Android and built the tools staff use to invite players and share performance data.',
+		highlights: [
+			'I own the player app for French football academies. I shipped versions 1.0 through 1.3 to the App Store and Google Play.',
+			'I built roster invitations, Apple and Google sign-in, and push notifications with delivery tracking for each device.',
+			'I added measurement history to the staff app so coaches can see how a player’s latest reading compares with earlier ones.'
+		],
+		technologies: ['TypeScript', 'SvelteKit', 'Capacitor', 'FastAPI', 'PostgreSQL', 'Sentry']
+	},
+	{
 		company: 'CityFront AI',
-		role: 'Full Stack Developer',
-		type: 'Full-time',
+		role: 'Full-Stack Engineer',
 		location: 'Dallas, USA',
 		locationType: 'Remote',
-		period: 'Jan 2025 – Present',
+		period: 'Jan 2025 – Jul 2026',
+		projectId: 'echo',
+		summary:
+			'I managed four apps serving over 4,000 residents across US cities. I led a backend migration that cut the time to bring a new city online from two weeks to under 72 hours.',
 		highlights: [
-			'Lead development of 4 client-facing applications, including mobile apps, web dashboards, and an enterprise chat widget, serving municipal clients across the U.S.',
-			'Architected and built "AskEcho", a multi-tenant embeddable chat solution, from scratch using SvelteKit and Shadow DOM to ensure complete style isolation and security.',
-			'Defined the technical roadmap and wrote EPICs/user stories, making autonomous decisions on the tech stack (Vite, Playwright, pnpm monorepo) to optimize performance.',
-			'Reduced client onboarding time from 2 weeks to <72 hours by engineering a streamlined configuration architecture and automating deployment workflows.',
-			'Established engineering best practices, achieving 98%+ test coverage via automated E2E testing (Playwright) and implementing robust CI/CD pipelines.',
-			'Mentored a junior developer (intern) through code reviews and pair programming, guiding their growth from frontend tasks to full-stack feature ownership.'
+			'I was responsible for four apps serving over 4,000 residents across US cities and handling about 52 service requests a day.',
+			'I led the migration from AWS serverless services to NestJS and PostgreSQL. Moving city-specific setup into configuration cut onboarding from two weeks to under 72 hours.',
+			'I launched AskEcho on the McKinney resident portal and mentored a junior developer and an intern.'
 		],
-		technologies: ['SvelteKit', 'React Native', 'AWS', 'TypeScript', 'Playwright', 'Shadow DOM']
+		technologies: ['TypeScript', 'React Native', 'NestJS', 'PostgreSQL', 'Docker', 'OpenAI API']
 	},
 	{
 		company: 'John Deere',
-		role: 'Embedded Software Developer',
+		role: 'Embedded Software Developer Intern',
 		type: 'Internship',
-		location: 'Monterrey, MX',
+		location: 'Monterrey, Mexico',
 		locationType: 'On-site',
 		period: 'Feb 2024 – Aug 2024',
+		summary:
+			'I wrote tractor diagnostic alerts in C and C++ and tested them on hardware-in-the-loop rigs across three production releases.',
 		highlights: [
-			'Modernized tractor Command Center UI, implementing new icon sets and layout configurations to improve operator usability and safety.',
-			'Developed and tested onboard diagnostic alerts using C++, creating critical preventative systems to detect machine failure before damage occurs.',
-			'Contributed to 13 software release bundles, optimizing C++ code for memory-constrained embedded environments in sprayer and planting machines.'
+			'I wrote onboard diagnostic alerts for tractors and tested them on hardware-in-the-loop rigs across three production releases.'
 		],
-		technologies: ['C++', 'Embedded Systems', 'UI/UX', 'Diagnostics']
+		technologies: ['C', 'C++', 'Embedded systems']
 	}
 ];
 
@@ -217,147 +240,176 @@ export interface Project {
 	caseStudy: CaseStudy;
 }
 
+export const knotUrl = 'https://knot.tonta.mx/en/';
+
 export const projects: Project[] = [
 	{
-		id: 'echo',
-		title: 'Echo',
-		subtitle: 'CityFront AI',
+		id: 'level8',
+		title: 'Level8',
+		subtitle: 'Full-Stack Engineer',
+		year: '2026–present',
 		description:
-			'An AI assistant for cities — a retrieval-augmented, agent-driven system that answers residents from each city\'s own knowledge and guides them through creating 311 service requests, delivered as a fully isolated embeddable widget.',
-		longDescription:
-			'The flagship AI product I lead at CityFront AI. Echo grounds every answer in a city\'s own published information and orchestrates agents to walk residents through reporting issues and submitting service requests. It ships as a multi-tenant, embeddable widget that drops into any municipal website without conflicts.',
-		year: '2025',
-		tags: ['RAG', 'AI Agents', 'Multi-tenant', 'SvelteKit', 'Python'],
-		color: '#D4E0D8',
-		metrics: [
-			{ label: 'client onboarding', value: '<72 hr' },
-			{ label: 'E2E coverage', value: '98%+' },
-			{ label: 'U.S. cities served', value: 'multiple' }
-		],
-		image: AskEchoImage,
-		layoutType: 'editorial',
+			'I build the iOS and Android app that players at French football academies use to check in and track their progress.',
+		tags: ['SvelteKit', 'Capacitor', 'FastAPI', 'PostgreSQL', 'Sentry'],
+		color: '#A8D5BA',
+		layoutType: 'immersive',
 		category: 'client',
 		featured: true,
+		href: 'https://www.level-8.io/',
+		metrics: [{ value: 'v1.0–1.3', label: 'on the App Store and Google Play' }],
 		caseStudy: {
 			problem:
-				'Cities field the same questions over and over and rely on residents finding the right form to report problems. They needed an assistant that answers accurately from their own information and turns a conversation into a properly filed service request.',
+				'Sending an invitation tells a coach very little. Did the player manage to sign in? Will a reminder reach their phone?',
 			approach:
-				'A retrieval-augmented, agent-driven assistant that grounds responses in each city\'s knowledge and guides residents through creating 311 requests — built multi-tenant so a new city can be onboarded quickly and embedded anywhere without breaking the host site.',
+				'I tracked the steps from invitation to first sign-in. The team can now see how many players complete the process after a coach invites them.',
 			solution:
-				'I led the design and build of the assistant and its delivery layer: an isolated, embeddable widget that works on any municipal site, with a configuration-driven onboarding flow and automated deployments.',
+				'I built a notification queue in PostgreSQL. The API saves each message with the event that triggered it. A background worker tracks delivery for each device and alerts the team if retries run out.',
 			outcome:
-				'Reduced client onboarding from two weeks to under 72 hours, sustained 98%+ automated test coverage, and now serves residents across multiple U.S. cities.',
+				'I shipped versions 1.0 through 1.3 on the App Store and Google Play. Each release goes through automated tests, and Sentry reports crashes after rollout.',
 			screenshots: [],
 			codeSnippets: []
 		}
 	},
 	{
 		id: 'knot',
-		title: 'KNOT',
-		subtitle: 'Co-founded',
+		title: 'Knot',
+		subtitle: 'Founder',
+		year: '2026–present',
 		description:
-			'A bilingual wedding planning SaaS platform with guest management, RSVP tracking, WhatsApp notifications, billing tiers, and role-based access control.',
-		longDescription:
-			'Co-founded and built a full-stack wedding planning platform that helps couples manage their entire wedding digitally. Features include guest list management with RSVP tracking, automated WhatsApp notifications, tiered billing via Stripe, and RBAC for collaborative planning between couples and coordinators.',
-		year: '2025',
-		tags: ['SvelteKit', 'FastAPI', 'PostgreSQL', 'Stripe', 'WhatsApp API'],
+			'I founded a bilingual wedding planner. Couples can send WhatsApp invitations and track RSVPs for each event.',
+		tags: ['SvelteKit', 'FastAPI', 'PostgreSQL', 'Stripe', 'WhatsApp Cloud API'],
 		color: '#C9A84C',
-		metrics: [
-			{ label: 'less manual coordination', value: '70%' },
-			{ label: 'languages', value: 'ES / EN' }
-		],
 		image: KnotImage,
 		layoutType: 'data',
 		category: 'startup',
 		featured: true,
+		href: knotUrl,
+		metrics: [{ value: '3', label: 'people on the team' }],
 		caseStudy: {
 			problem:
-				'Wedding planning in Mexico is fragmented—couples juggle spreadsheets, WhatsApp groups, and manual follow-ups to manage guest lists, RSVPs, and vendor coordination.',
+				'A guest might attend the ceremony but miss the reception. A single yes or no beside their name leaves the couple guessing how many people to expect at each event.',
 			approach:
-				'Built a bilingual (ES/EN) SaaS platform with real-time guest management, automated WhatsApp notifications for RSVPs and updates, and tiered pricing to serve different wedding sizes.',
+				'I built Knot around a shared guest list and separate events. Couples choose who to invite to each event. Guests follow a link to reply in English or Spanish.',
 			solution:
-				'Developed with SvelteKit and FastAPI, integrated Stripe for subscription billing, WhatsApp Business API for automated guest communication, and PostgreSQL with row-level security for multi-tenant data isolation.',
+				'I connected the SvelteKit app to a FastAPI backend and PostgreSQL. I added billing through Stripe and WhatsApp invitations through Meta’s Cloud API, including consent and opt-out handling.',
 			outcome:
-				'Launched MVP with active users planning weddings. Automated RSVP follow-ups reduced manual coordination by 70%. Platform supports multiple billing tiers with seamless upgrade paths.',
+				'Knot is live in public alpha. I started it in March 2026 and now work on it with two teammates.',
 			screenshots: [],
 			codeSnippets: []
 		}
 	},
 	{
-		id: 'piggy',
-		title: 'Piggy',
-		subtitle: 'Co-founded',
+		id: 'echo',
+		title: 'AskEcho',
+		subtitle: 'CityFront AI',
+		year: '2025–2026',
 		description:
-			'A personal finance mobile app for tracking transactions, managing budgets, setting savings goals, monitoring investments, and splitting expenses with friends.',
-		longDescription:
-			'Co-founded and developed a comprehensive personal finance mobile app. Piggy helps users take control of their money with transaction tracking, budget categories, savings goals with progress visualization, investment portfolio monitoring, group expense splitting, and multi-currency support.',
-		year: '2025',
-		tags: ['React Native', 'Expo', 'FastAPI', 'PostgreSQL', 'Zustand'],
-		color: '#A8D5BA',
+			'I built an AI assistant that answers questions from city documents and helps residents file service requests without leaving the conversation.',
+		tags: ['SvelteKit', 'Python', 'OpenAI API', 'Function calling', 'RAG'],
+		color: '#D4E0D8',
+		image: AskEchoImage,
+		layoutType: 'editorial',
+		category: 'client',
+		featured: false,
 		metrics: [
-			{ label: 'platforms', value: 'iOS + Android' },
-			{ label: 'currency support', value: 'multi' }
+			{ value: '5 KB', label: 'widget loader' },
+			{ value: '1', label: 'script tag' }
 		],
-		href: 'https://piggy.tonta.mx',
-		image: PiggySite1,
-		images: [PiggySite1, PiggySite2, PiggySite3],
-		layoutType: 'immersive',
-		category: 'startup',
-		featured: true,
 		caseStudy: {
 			problem:
-				'Existing finance apps are either too complex for casual users or too simple for meaningful financial planning. Young professionals need a tool that balances simplicity with powerful budgeting and savings features.',
+				'A resident might need to look up a city rule or report a pothole. Answering the question takes a document search. Reporting the pothole takes a work order.',
 			approach:
-				'Designed a mobile-first experience with intuitive transaction entry, visual budget breakdowns, and gamified savings goals. Built for the Latin American market with multi-currency support and group splitting for shared expenses.',
+				'I used OpenAI function calling to route questions to the right tool. The assistant searches the city’s documents for answers or collects the details needed to file a request.',
 			solution:
-				'Built with React Native and Expo for cross-platform deployment, FastAPI backend with PostgreSQL for reliable financial data storage, and Zustand for performant client-side state management. Features include automated categorization, recurring transaction detection, and real-time budget alerts.',
+				'I kept each city’s data separate and built adapters for different work order systems. A 5 KB loader opens the assistant in an isolated frame and streams the reply into the page.',
 			outcome:
-				'Currently in development for iOS and Android. The core experience is built — transaction tracking, budget categories, savings goals with visual progress, and group expense splitting — with launch on both platforms ahead.',
+				'I launched AskEcho on the McKinney resident portal. City teams can add the widget to an existing website with one script tag.',
 			screenshots: [],
 			codeSnippets: []
 		}
 	},
 	{
-		id: 'tonta',
-		title: 'Tonta',
-		subtitle: 'Product Studio',
-		description:
-			'A bilingual product studio I co-founded with my brother — shipping web, mobile, and AI-native software for teams across Latin America and the U.S. From idea to shipped product, fast.',
-		longDescription:
-			'Tonta is the studio behind much of the work in this archive. We build vertical software for specific industries — govtech, fintech, manufacturing, and developer tools — pairing fast shipping with the design systems and documentation that let a product outlive its launch.',
+		id: 'vvf',
+		title: 'VVF',
+		subtitle: 'Manufacturing',
 		year: '2025',
-		tags: ['Product Studio', 'Web & Mobile', 'AI-native', 'Design Systems'],
-		color: '#4CA97E',
-		metrics: [
-			{ label: 'products shipped', value: '5' },
-			{ label: 'markets', value: 'LATAM + US' }
-		],
-		image: Tonta01,
-		images: [Tonta01, Tonta02, Tonta03],
-		href: 'https://tonta.mx',
+		description:
+			'I built the production and inventory system for a garment manufacturer in Monterrey.',
+		tags: ['SvelteKit', 'Supabase', 'PostgreSQL'],
+		color: '#7D9C8B',
 		layoutType: 'compact',
-		category: 'startup',
+		category: 'client',
 		featured: false,
 		caseStudy: {
 			problem:
-				'Most teams don\'t need another generic tool — they need software shaped around how their industry actually works, shipped fast enough to test against reality instead of guesses.',
+				'The team needed to know what goes into each garment and which facility has the materials to make it.',
 			approach:
-				'A small, senior studio that takes products from idea to shipped software: web platforms and APIs, native mobile apps, and AI-native systems like assistants and RAG — built bilingually for Latin America and the U.S.',
+				'I connected the product catalog to bills of materials and kept separate stock records for each facility.',
 			solution:
-				'We ship early and refine in the open, backing each build with design systems and documentation so it holds up as it grows. Vertical focus over generic tooling; real-world testing over speculative design.',
+				'I built the app in SvelteKit and used Supabase to control who can change materials, log production, and update inventory.',
 			outcome:
-				'Five products shipped across govtech, fintech, consumer, developer tools, and manufacturing — several of which appear in this archive: Echo, Piggy, KNOT, Inkwell, and VVF.',
+				'The manufacturer uses the system to manage materials, production, and stock across facilities.',
+			screenshots: [],
+			codeSnippets: []
+		}
+	},
+	{
+		id: 'coppel',
+		title: 'Wireless Pick-to-Light',
+		subtitle: 'Coppel',
+		year: '2025',
+		description:
+			'I led the team that built wireless shelf lights to guide warehouse staff to the right item.',
+		tags: ['ESP32', 'MQTT', 'FastAPI'],
+		color: '#CC8B65',
+		layoutType: 'compact',
+		category: 'client',
+		featured: false,
+		caseStudy: {
+			problem:
+				'Coppel wanted to reduce the cost of installing the lights that guide warehouse staff to the right shelf.',
+			approach:
+				'Our team replaced the wired control connection with wireless messages. Each controller listens for instructions for its picking location.',
+			solution:
+				'We used a FastAPI service to send MQTT messages to ESP32 controllers that switch on the lights.',
+			outcome:
+				'Coppel chose our wireless design to replace its wired vendor’s system. The projected installation cost was lower.',
+			screenshots: [],
+			codeSnippets: []
+		}
+	},
+	{
+		id: 'cityfront-311',
+		title: '311 service platform',
+		subtitle: 'CityFront AI',
+		year: '2025–2026',
+		description:
+			'I led the backend migration and cut the time to bring a new city online from two weeks to under 72 hours.',
+		tags: ['NestJS', 'PostgreSQL', 'Docker', 'AWS'],
+		color: '#7D9C8B',
+		layoutType: 'compact',
+		category: 'client',
+		featured: false,
+		caseStudy: {
+			problem:
+				'Each city has its own service categories and work order system. Setting up a new city took two weeks.',
+			approach:
+				'I proposed moving the backend off AWS serverless services and separating city-specific settings from the code shared by every city.',
+			solution:
+				'I led the migration to NestJS and PostgreSQL in Docker and rebuilt city onboarding around configuration.',
+			outcome:
+				'We could bring a new city online in under 72 hours. The four apps I managed at CityFront served more than 4,000 residents and handled about 52 service requests a day.',
 			screenshots: [],
 			codeSnippets: []
 		}
 	},
 	{
 		id: 'cityfront-portal',
-		title: 'McKinney Portal',
+		title: 'McKinney resident portal',
 		subtitle: 'CityFront AI',
+		year: '2025–2026',
 		description:
-			'A public service-request portal for a U.S. city — residents report issues on public property, schedule specialized city services, and track the status of their requests.',
-		year: '2025',
+			'I built the forms residents use to report problems on public property, schedule services, and follow a request.',
 		tags: ['Next.js', 'React', 'TypeScript', 'GraphQL'],
 		color: '#CC8B65',
 		layoutType: 'compact',
@@ -365,38 +417,12 @@ export const projects: Project[] = [
 		featured: false,
 		caseStudy: {
 			problem:
-				'Residents needed one clear place to report city issues and schedule specialized services, instead of scattered forms and phone calls.',
+				'Reporting a problem and scheduling a service require different information. Residents had to find the right form first.',
 			approach:
-				'Designed guided, multi-step request flows that adapt to the type of issue or service being requested, with status tracking once a request is filed.',
+				'I started each request by asking what the resident needed. Their answer determined which questions appeared next.',
 			solution:
-				'Built the resident-facing web portal and connected it to the city\'s service-management systems so submissions flow straight into existing municipal workflows.',
-			outcome:
-				'Gave residents a single self-serve entry point for city services and streamlined how requests reach the teams that resolve them.',
-			screenshots: [],
-			codeSnippets: []
-		}
-	},
-	{
-		id: 'cityfront-311',
-		title: '311 Platform',
-		subtitle: 'CityFront AI',
-		description:
-			'The multi-tenant municipal service-request platform behind CityFront — managing tenants, service categories, work orders, and notifications across cities.',
-		year: '2025',
-		tags: ['AWS', 'Serverless', 'TypeScript', 'GraphQL'],
-		color: '#7D9C8B',
-		layoutType: 'compact',
-		category: 'client',
-		featured: false,
-		caseStudy: {
-			problem:
-				'Serving multiple cities meant each one needed isolated data and configuration while sharing the same underlying service-request engine.',
-			approach:
-				'A multi-tenant architecture where service categories, requests, and notifications are scoped per city, with room to evolve the stack as the product matured.',
-			solution:
-				'Built and maintained the backend that powers service requests across tenants, including the data model and the integrations that keep each city\'s workflows in sync.',
-			outcome:
-				'Provided the shared foundation that lets new cities come online quickly while keeping their data cleanly separated.',
+				'I connected the forms to McKinney’s service management system so submissions reach the city team responsible for the work.',
+			outcome: 'Residents can submit a request and return to the same portal to check its status.',
 			screenshots: [],
 			codeSnippets: []
 		}
@@ -405,9 +431,9 @@ export const projects: Project[] = [
 		id: 'cityfront-mobile',
 		title: 'CityFront Mobile',
 		subtitle: 'CityFront AI',
+		year: '2025–2026',
 		description:
-			'A resident-facing mobile app for municipal services — submit service requests, report issues from the field, and track them on the go.',
-		year: '2025',
+			'I built a mobile app so residents could report an issue when they spotted it and follow up from their phones.',
 		tags: ['React Native', 'Expo', 'TypeScript'],
 		color: '#36322F',
 		layoutType: 'compact',
@@ -415,13 +441,12 @@ export const projects: Project[] = [
 		featured: false,
 		caseStudy: {
 			problem:
-				'Many issues are noticed away from a desk — residents needed to report and follow up on city requests from their phones.',
-			approach:
-				'A cross-platform mobile experience focused on quick reporting and clear request tracking, sharing the same municipal backend as the web products.',
+				'Residents often spot problems on public property while they’re away from a computer.',
+			approach: 'I brought the portal’s request and status flows to a mobile app.',
 			solution:
-				'Built the resident-facing app with React Native and Expo, reusing CityFront\'s service-request platform so mobile and web stay in sync.',
+				'I used React Native and Expo and connected the app to the same 311 backend as the web portal.',
 			outcome:
-				'Extended CityFront\'s reach to mobile, letting residents engage with city services wherever they are.',
+				'Residents can submit a report on their phone and check its status on either platform.',
 			screenshots: [],
 			codeSnippets: []
 		}
@@ -429,49 +454,51 @@ export const projects: Project[] = [
 	{
 		id: 'inkwell',
 		title: 'Inkwell',
-		subtitle: 'Personal',
-		description:
-			'A Go command-line tool that ingests RSS/Atom feeds on a schedule and files each item as a note in an Obsidian knowledge vault — with a roadmap toward embeddings and weekly synthesis.',
+		subtitle: 'Personal project',
 		year: '2025',
-		tags: ['Go', 'CLI', 'SQLite', 'Automation'],
+		description:
+			'I wrote a Go command-line tool that turns RSS and Atom feeds into Markdown notes in my Obsidian vault.',
+		tags: ['Go', 'SQLite', 'RSS', 'Atom'],
 		color: '#36322F',
 		layoutType: 'compact',
 		category: 'personal',
 		featured: false,
 		caseStudy: {
 			problem:
-				'Keeping up with a large set of feeds and turning them into durable, searchable personal knowledge is tedious and easy to fall behind on.',
-			approach:
-				'A dependable ingest pipeline that fetches feeds on a schedule and writes clean, idempotent notes into an existing knowledge vault, with a staged path toward smarter relation-finding and synthesis later.',
+				'I wanted to find articles from my feeds alongside my own notes without copying every link by hand.',
+			approach: 'I scheduled a feed check and gave each new article its own Markdown file.',
 			solution:
-				'Built a Go CLI that fetches feeds concurrently, dedupes reliably, and writes notes into the vault on a schedule — a focused tool for learning Go in depth while solving a real workflow.',
+				'The Go tool checks several feeds at once. SQLite keeps track of saved items so the next run skips duplicates.',
 			outcome:
-				'A daily-driver tool that quietly keeps a personal knowledge base current without manual effort.',
+				'New articles appear in my vault, where I can search them and link them to my other notes.',
 			screenshots: [],
 			codeSnippets: []
 		}
 	},
 	{
-		id: 'vvf',
-		title: 'VVF',
-		subtitle: 'Client',
-		description:
-			'An internal ERP-style web app for a garment manufacturer — managing catalog, materials, production tracking, and inventory across facilities with role-based access.',
+		id: 'tonta',
+		title: 'Tonta',
+		subtitle: 'Co-founder',
 		year: '2025',
-		tags: ['SvelteKit', 'Supabase', 'PostgreSQL', 'Cloudflare'],
-		color: '#7D9C8B',
+		description:
+			'My brother and I started a software studio for teams in Latin America and the US. We work in English and Spanish.',
+		tags: ['Web development', 'Mobile apps', 'AI integration'],
+		color: '#4CA97E',
+		image: Tonta01,
+		images: [Tonta01, Tonta02, Tonta03],
+		href: 'https://tonta.mx',
 		layoutType: 'compact',
-		category: 'client',
+		category: 'startup',
 		featured: false,
 		caseStudy: {
 			problem:
-				'A manufacturer was coordinating production and inventory across facilities without a single internal system tailored to how the business actually runs.',
+				'The teams we work with need software that fits the way they already work. A wedding guest list and a factory inventory have very different rules.',
 			approach:
-				'A focused, single-tenant internal tool built around the manufacturer\'s real workflows — catalog and materials, production logging, and per-facility inventory — with role-based access for different staff.',
+				'We start by following one task from beginning to end, including who enters the information and who needs it next.',
 			solution:
-				'Built the web app and its data layer with strong access controls so each role sees only what it should, deployed for reliable internal use.',
+				'We build the web or mobile app, the API behind it, and the documentation the team needs to maintain it.',
 			outcome:
-				'Gave the team one place to run catalog, production, and inventory day to day.',
+				'One product we built through Tonta is Knot, our bilingual wedding planner. Couples can now use it in public alpha.',
 			screenshots: [],
 			codeSnippets: []
 		}
@@ -526,21 +553,21 @@ export interface Philosophy {
 export const philosophies: Philosophy[] = [
 	{
 		number: '01',
-		title: 'Product-First Engineering',
+		title: 'Start with the task',
 		description:
-			"I don't just write code—I build products. Every technical decision starts with user impact in mind."
+			'On the Level8 staff app, a coach can tap a measurement to see how it has changed over time.'
 	},
 	{
 		number: '02',
-		title: 'Serverless by Default',
+		title: 'Keep city rules in configuration',
 		description:
-			'AWS Lambda, DynamoDB, AppSync—I architect cloud-native solutions that scale automatically and cost-effectively.'
+			'At CityFront AI, moving city-specific settings out of the code cut onboarding from two weeks to under 72 hours.'
 	},
 	{
 		number: '03',
-		title: 'Quality at Scale',
+		title: 'Follow a message to the device',
 		description:
-			'98%+ test coverage with Playwright, robust CI/CD pipelines, and engineering practices that ship confidently.'
+			'At Level8, I track notification delivery for each device so the team can see which attempts failed.'
 	}
 ];
 
@@ -560,66 +587,64 @@ export interface TimelineItem {
 
 export const timelineData: TimelineItem[] = [
 	{
-		year: '2021',
-		endYear: '2025',
-		title: 'Started University',
+		year: 'Aug 2021',
+		endYear: 'Jul 2025',
+		title: 'B.S. in Innovation and Development Engineering',
 		company: 'Tecnológico de Monterrey',
-		description: 'Began B.S. in Innovation and Development Engineering.',
+		description: 'I graduated summa cum laude with a 4.0 GPA.',
 		type: 'education'
 	},
 	{
 		year: 'Feb 2024',
 		endYear: 'Aug 2024',
-		title: 'Embedded Software Intern',
+		title: 'Embedded Software Developer Intern',
 		company: 'John Deere',
-		description: 'Modernized tractor UI and developed C++ diagnostic systems.',
+		description:
+			'I wrote tractor diagnostic alerts in C and C++ and tested them on hardware-in-the-loop rigs across three production releases.',
 		type: 'work'
 	},
 	{
 		year: 'Aug 2024',
 		endYear: 'Dec 2024',
-		title: 'Exchange Program',
+		title: 'Exchange student',
 		company: 'IÉSEG School of Management',
-		description: 'Studied Business & Innovation in Lille, France.',
+		description: 'I studied business and innovation in Lille, France.',
 		type: 'education'
 	},
 	{
 		year: 'Jan 2025',
-		current: true,
-		title: 'Full Stack Developer',
+		endYear: 'Jul 2026',
+		title: 'Full-Stack Engineer',
 		company: 'CityFront AI',
-		description: 'Leading development of municipal apps and AskEcho chat solution.',
+		description:
+			'I managed four apps serving over 4,000 residents across US cities. I led the backend migration that cut city onboarding from two weeks to under 72 hours and mentored a junior developer and an intern.',
 		type: 'work'
 	},
 	{
-		year: 'June 2025',
-		title: 'Pick-to-Light System',
+		year: 'Jun 2025',
+		title: 'Capstone lead',
 		company: 'Coppel',
-		description: 'Capstone project — designed and built an IoT pick-to-light fulfillment system for one of Mexico\'s largest retailers.',
+		description:
+			'Coppel chose our wireless shelf lights to replace its wired system. We projected a lower installation cost.',
 		type: 'milestone'
 	},
 	{
-		year: 'July 2025',
-		title: 'Graduated',
-		company: 'Tecnológico de Monterrey',
-		description: 'Completed degree with 4.0 GPA.',
-		type: 'milestone'
-	},
-	{
-		year: 'Late 2025',
-		endYear: 'Early 2026',
-		title: 'Co-founded Piggy',
-		company: 'Piggy',
-		description: 'Built a personal finance mobile app with React Native — transactions, budgets, savings goals, and group splits.',
-		type: 'milestone'
-	},
-	{
-		year: '2026',
+		year: 'Mar 2026',
 		current: true,
-		title: 'Co-founded KNOT',
-		company: 'KNOT',
-		description: 'Building a bilingual wedding planning SaaS — guest management, RSVP tracking, WhatsApp notifications, and Stripe billing.',
+		title: 'Founder',
+		company: 'Knot',
+		description:
+			'I started Knot and built the guest list, RSVP links, WhatsApp invitations, and billing. We’re now a team of three.',
 		type: 'milestone'
+	},
+	{
+		year: 'Jul 2026',
+		current: true,
+		title: 'Full-Stack Engineer',
+		company: personalInfo.employer,
+		description:
+			'I own the player app and build tools for academy staff. I added a history view to the mobile journal so a coach can tap a measurement, see the trend, and open the session behind any reading.',
+		type: 'work'
 	}
 ];
 
@@ -632,7 +657,7 @@ export const timelineData: TimelineItem[] = [
 // landing page is reachable by scrolling). CTA handles Contact.
 export const navLinks = [
 	{ label: 'Work', href: '/work' },
-	{ label: 'Timeline', href: '/#timeline' },
+	{ label: 'Experience', href: '/experience' },
 	{ label: 'Writing', href: '/blog' }
 ] as const;
 
@@ -645,17 +670,19 @@ export const navLinks = [
 export const siteUrl = 'https://santiagovqz.com';
 
 export const meta = {
-	title: 'Santiago Vazquez — Full-Stack Engineer',
+	title: 'Santiago Vázquez Villarreal | Full-Stack Engineer',
 	description:
-		'Full-Stack Engineer specializing in Serverless Architectures and scalable web solutions. Building products that scale—from municipal AI systems to IoT fulfillment solutions.',
+		'Full-stack engineer in Monterrey, Mexico. I build the Level8 player app for football academies and founded Knot, a bilingual wedding planner.',
+	writing: 'Essays on software engineering, AI tools, and how they change the way developers work.',
 	keywords: [
 		'Full-Stack Engineer',
-		'SvelteKit',
-		'Next.js',
-		'AWS',
+		'Monterrey',
 		'TypeScript',
-		'React Native',
-		'Serverless',
-		'Cloud Native'
+		'Python',
+		'SvelteKit',
+		'FastAPI',
+		'PostgreSQL',
+		'Mobile development',
+		'AI agents'
 	]
 } as const;

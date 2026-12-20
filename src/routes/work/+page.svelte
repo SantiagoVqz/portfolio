@@ -1,20 +1,16 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
-	import Navbar from '$lib/components/Navbar.svelte';
+	import ProjectList from '$lib/components/ProjectList.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import ProjectCompact from '$lib/components/ProjectCompact.svelte';
-	import CaseStudyModal from '$lib/components/CaseStudyModal.svelte';
-	import { personalInfo, projects, meta, siteUrl } from '$lib/constants';
-	import type { Project, ProjectCategory } from '$lib/constants/profile';
-
-	const year = new Date().getFullYear();
-
+	import { projects, meta, siteUrl } from '$lib/constants';
+	import type { ProjectCategory } from '$lib/constants/profile';
 	// Filter options. Order is intentional — most prominent work first.
 	const filters: { label: string; value: ProjectCategory | 'all' }[] = [
 		{ label: 'All', value: 'all' },
-		{ label: 'Client', value: 'client' },
-		{ label: 'Startup', value: 'startup' },
+		{ label: 'Company work', value: 'client' },
+		{ label: 'Startups', value: 'startup' },
 		{ label: 'Personal', value: 'personal' }
 	];
 
@@ -31,26 +27,12 @@
 	);
 
 	function hrefFor(value: ProjectCategory | 'all') {
-		return value === 'all' ? '/work' : `/work?category=${value}`;
+		return value === 'all' ? '' : `?category=${value}`;
 	}
 
-	// Case study modal state
-	let caseStudyProject = $state<Project | null>(null);
-	let caseStudyOpen = $state(false);
-
-	function openCaseStudy(project: Project) {
-		caseStudyProject = project;
-		caseStudyOpen = true;
-	}
-
-	function closeCaseStudy() {
-		caseStudyOpen = false;
-		caseStudyProject = null;
-	}
-
-	const pageTitle = 'Work — Santiago Vazquez';
+	const pageTitle = 'Software projects | Santiago Vázquez';
 	const pageDescription =
-		'The full archive of products Santiago Vazquez has shipped — client platforms, co-founded startups, and personal tools across full-stack, AI, and mobile.';
+		'I built software for football academies at Level8 and city governments at CityFront AI. I also founded Knot, a wedding planner in English and Spanish.';
 
 	const jsonLd = [
 		{
@@ -67,6 +49,7 @@
 				'@type': 'ListItem',
 				position: i + 1,
 				name: p.title,
+				url: `${siteUrl}/work/${p.id}`,
 				description: p.description
 			}))
 		}
@@ -81,26 +64,21 @@
 	{jsonLd}
 />
 
-<div data-load="navbar">
-	<Navbar brand={personalInfo.shortName} />
-</div>
-
-<main id="main-content" class="work-shell">
+<main id="main-content" class="wrap work-shell">
 	<header class="work-header">
-		<span class="eyebrow">The Full Archive</span>
+		<span class="eyebrow">Case studies</span>
 		<h1>Work</h1>
 		<p class="lede">{pageDescription}</p>
 	</header>
 
 	<nav class="filter-bar" aria-label="Filter projects by type">
 		{#each filters as filter (filter.value)}
-			{@const isActive =
-				filter.value === 'all' ? !activeCategory : activeCategory === filter.value}
+			{@const isActive = filter.value === 'all' ? !activeCategory : activeCategory === filter.value}
 			<a
 				class="filter-chip"
 				class:active={isActive}
 				aria-current={isActive ? 'true' : undefined}
-				href={hrefFor(filter.value)}
+				href="{resolve('/work')}{hrefFor(filter.value)}"
 				data-sveltekit-replacestate
 				data-sveltekit-noscroll
 				data-cursor-hover
@@ -111,39 +89,19 @@
 	</nav>
 
 	{#if filtered.length === 0}
-		<p class="empty">Nothing here yet — check back soon.</p>
+		<p class="empty">No projects match this filter. Choose All to see every project.</p>
 	{:else}
-		<div class="project-grid">
-			{#each filtered as project, i (project.id)}
-				<ProjectCompact {project} index={i} onViewCaseStudy={() => openCaseStudy(project)} />
-			{/each}
-		</div>
+		<ProjectList items={filtered} />
 	{/if}
 </main>
 
-<footer class="work-footer">
-	<div class="work-footer-inner">
-		<span class="footer-name">{personalInfo.name}</span>
-		<nav class="footer-links" aria-label="Footer">
-			<a href="/">Home</a>
-			<a href="/blog">Blog</a>
-			<a href={personalInfo.social.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-			<a href={personalInfo.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-		</nav>
-		<span class="footer-copy">© {year}</span>
-	</div>
-</footer>
-
-<CaseStudyModal project={caseStudyProject} open={caseStudyOpen} onClose={closeCaseStudy} />
-
 <style>
 	.work-shell {
-		max-width: 1200px;
-		margin: 0 auto;
-		padding: 9rem 1.5rem 5rem;
-		min-height: 100vh;
+		padding: var(--gap) 0;
+		max-width: 960px;
+		font-family: 'Public Sans', sans-serif;
+		font-weight: 440;
 	}
-
 	.work-header {
 		margin-bottom: 2.5rem;
 	}
@@ -161,7 +119,7 @@
 	h1 {
 		font-family: var(--font-headline);
 		font-size: clamp(2.75rem, 8vw, 4.5rem);
-		font-weight: 400;
+		font-weight: 620;
 		line-height: 1;
 		letter-spacing: var(--tracking-tight);
 		color: var(--color-ink);
@@ -211,70 +169,5 @@
 		background: var(--color-ink);
 		border-color: var(--color-ink);
 		color: var(--color-base);
-	}
-
-	/* Grid */
-	.project-grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1.5rem;
-	}
-
-	@media (min-width: 640px) {
-		.project-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.project-grid {
-			grid-template-columns: repeat(3, 1fr);
-		}
-	}
-
-	.empty {
-		font-family: var(--font-data);
-		color: color-mix(in srgb, var(--color-ink) 60%, transparent);
-	}
-
-	/* Footer */
-	.work-footer {
-		border-top: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
-		padding: 2.5rem 1.5rem;
-	}
-
-	.work-footer-inner {
-		max-width: 1200px;
-		margin: 0 auto;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		font-family: var(--font-data);
-		font-size: 0.75rem;
-		letter-spacing: var(--tracking-wide);
-		color: color-mix(in srgb, var(--color-ink) 65%, transparent);
-	}
-
-	.footer-links {
-		display: flex;
-		gap: 1.25rem;
-	}
-
-	.footer-links a {
-		color: inherit;
-		text-decoration: none;
-		text-transform: uppercase;
-		transition: color var(--duration-normal) ease;
-	}
-
-	.footer-links a:hover {
-		color: var(--color-accent);
-	}
-
-	.footer-name {
-		font-family: var(--font-headline);
-		color: var(--color-ink);
 	}
 </style>

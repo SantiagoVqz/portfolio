@@ -42,6 +42,7 @@
 
 	// Serialize JSON-LD safely for inline injection. Every "<" is escaped so a
 	// stray closing script sequence inside content can't break out of the tag.
+	const scriptTag = 'script';
 	const jsonLdBlocks = $derived(
 		(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []).map((block) =>
 			JSON.stringify(block).replaceAll('<', '\\u003c')
@@ -67,7 +68,7 @@
 	<meta property="og:description" content={description} />
 	<meta property="og:image" content={absImage} />
 	<meta property="og:image:alt" content={`${title} — social preview`} />
-	<meta property="og:site_name" content="Santiago Vazquez Portfolio" />
+	<meta property="og:site_name" content="Santiago Vázquez Villarreal" />
 	<meta property="og:locale" content="en_US" />
 	{#if type === 'article' && article}
 		<meta property="article:published_time" content={article.publishedTime} />
@@ -81,16 +82,15 @@
 	{/if}
 
 	<!-- Twitter -->
-	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:card" content={type === 'article' ? 'summary_large_image' : 'summary'} />
 	<meta name="twitter:url" content={canonical} />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={absImage} />
-	<meta name="twitter:creator" content="@santivqzv" />
 
 	<!-- JSON-LD structured data -->
 	{#each jsonLdBlocks as block (block)}
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-		{@html `<script type="application/ld+json">${block}</script>`}
+		{@html `<${scriptTag} type="application/ld+json">${block}</${scriptTag}>`}
 	{/each}
 </svelte:head>

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { SvelteURLSearchParams } from 'svelte/reactivity';
+	import { resolve } from '$app/paths';
 	import Seo from '$lib/components/Seo.svelte';
 	import { siteUrl, meta } from '$lib/constants';
 	import { page } from '$app/state';
@@ -40,25 +42,24 @@
 		filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
 	);
 
-	// Build the canonical /blog URL for a given filter + page. Used as real
+	// Build the query string for a given filter + page. Used as real
 	// anchor hrefs so the controls are plain links: clickable before/without
 	// hydration, shareable, and indexable. data-sveltekit-* attributes on the
 	// links keep the original UX (replace history instead of stacking entries,
 	// no scroll jump when re-filtering).
 	function hrefFor(tag: string | null, p: number) {
-		const params = new URLSearchParams();
+		const params = new SvelteURLSearchParams();
 		if (tag) params.set('tag', tag);
 		if (p > 1) params.set('page', String(p));
 		const qs = params.toString();
-		return qs ? `/blog?${qs}` : '/blog';
+		return qs ? `?${qs}` : '';
 	}
 
 	// Clicking the active tag again clears the filter (toggle behaviour).
 	const tagHref = (tag: string) => hrefFor(activeTag === tag ? null : tag, 1);
 
-	const pageTitle = 'Blog — Santiago Vazquez';
-	const pageDescription =
-		'Notes and news from Santiago Vazquez on full-stack engineering, SvelteKit, serverless architecture, AI, and building products that scale.';
+	const pageTitle = 'Engineering & AI writing | Santiago Vázquez';
+	const pageDescription = meta.writing;
 
 	// Blog + ItemList structured data so search engines can surface posts.
 	const jsonLd = $derived([
@@ -103,7 +104,7 @@
 			class="filter-chip"
 			class:active={!activeTag}
 			aria-current={!activeTag ? 'true' : undefined}
-			href={hrefFor(null, 1)}
+			href="{resolve('/blog')}{hrefFor(null, 1)}"
 			data-sveltekit-replacestate
 			data-sveltekit-noscroll
 			data-cursor-hover
@@ -115,7 +116,7 @@
 				class="filter-chip"
 				class:active={activeTag === tag}
 				aria-current={activeTag === tag ? 'true' : undefined}
-				href={tagHref(tag)}
+				href="{resolve('/blog')}{tagHref(tag)}"
 				data-sveltekit-replacestate
 				data-sveltekit-noscroll
 				data-cursor-hover
@@ -131,14 +132,14 @@
 		{#if activeTag}
 			No posts tagged "{activeTag}" yet.
 		{:else}
-			No posts yet — check back soon.
+			No posts yet.
 		{/if}
 	</p>
 {:else}
 	<ul class="post-list">
 		{#each pagePosts as post (post.slug)}
 			<li class="post-item">
-				<a class="post-link" href="/blog/{post.slug}" data-cursor-hover>
+				<a class="post-link" href={resolve('/blog/[slug]', { slug: post.slug })} data-cursor-hover>
 					<div class="post-meta">
 						<time datetime={post.date}>{formatDate(post.date)}</time>
 						<span aria-hidden="true">·</span>
@@ -155,7 +156,7 @@
 									class="tag-pill"
 									class:active={activeTag === tag}
 									aria-current={activeTag === tag ? 'true' : undefined}
-									href={tagHref(tag)}
+									href="{resolve('/blog')}{tagHref(tag)}"
 									data-sveltekit-replacestate
 									data-sveltekit-noscroll
 									data-cursor-hover
@@ -177,7 +178,7 @@
 			{:else}
 				<a
 					class="page-btn"
-					href={hrefFor(activeTag, currentPage - 1)}
+					href="{resolve('/blog')}{hrefFor(activeTag, currentPage - 1)}"
 					data-sveltekit-replacestate
 					rel="prev"
 					data-cursor-hover
@@ -191,7 +192,7 @@
 			{:else}
 				<a
 					class="page-btn"
-					href={hrefFor(activeTag, currentPage + 1)}
+					href="{resolve('/blog')}{hrefFor(activeTag, currentPage + 1)}"
 					data-sveltekit-replacestate
 					rel="next"
 					data-cursor-hover
@@ -221,7 +222,7 @@
 	h1 {
 		font-family: var(--font-headline);
 		font-size: clamp(2.75rem, 8vw, 4.5rem);
-		font-weight: 400;
+		font-weight: 610;
 		line-height: 1;
 		letter-spacing: var(--tracking-tight);
 		color: var(--color-ink);
@@ -291,15 +292,6 @@
 		padding: 2.25rem 0 1.25rem;
 		text-decoration: none;
 		color: inherit;
-		transition:
-			padding var(--duration-normal) var(--ease-smooth),
-			background var(--duration-normal) ease;
-	}
-
-	.post-link:hover {
-		padding-left: 1rem;
-		padding-right: 1rem;
-		background: color-mix(in srgb, var(--color-accent) 6%, transparent);
 	}
 
 	.post-meta {
@@ -310,21 +302,21 @@
 		font-size: 0.72rem;
 		letter-spacing: var(--tracking-wide);
 		text-transform: uppercase;
-		color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+		color: color-mix(in srgb, var(--color-ink) 70%, transparent);
 		margin-bottom: 0.75rem;
 	}
 
 	.post-title {
 		font-family: var(--font-headline);
 		font-size: clamp(1.5rem, 4vw, 2rem);
-		font-weight: 400;
+		font-weight: 610;
 		line-height: 1.1;
 		color: var(--color-ink);
 		margin: 0 0 0.6rem;
 		transition: color var(--duration-normal) ease;
 	}
 
-	.post-link:hover .post-title {
+	.post-link:is(:hover, :focus-visible) .post-title {
 		color: var(--color-accent);
 	}
 
@@ -416,11 +408,11 @@
 		font-size: 0.72rem;
 		letter-spacing: var(--tracking-wide);
 		text-transform: uppercase;
-		color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+		color: color-mix(in srgb, var(--color-ink) 70%, transparent);
 	}
 
 	.empty {
 		font-family: var(--font-data);
-		color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+		color: color-mix(in srgb, var(--color-ink) 70%, transparent);
 	}
 </style>

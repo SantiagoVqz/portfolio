@@ -1,0 +1,148 @@
+:root {
+	--body: 'Public Sans', sans-serif;
+	--width: min(84%, 1230px);
+	--bg: #fbfbfa;
+	--blue: #1645de;
+}
+header {
+	height: 96px;
+	gap: 0;
+}
+nav {
+	margin-left: auto;
+	margin-right: 2.6rem;
+}
+.contact {
+	margin: 0;
+	border-color: var(--ink);
+}
+.lead {
+	padding: 3.2vw 0 2.6vw;
+}
+h1.ts-title {
+	font-size: min(9.52vw, 8.7rem);
+	letter-spacing: -0.038em;
+	word-spacing: 0.035em;
+	line-height: 1.05;
+	margin-left: -0.04em;
+}
+.profile {
+	display: grid;
+	grid-template-columns: 39% 61%;
+	align-items: center;
+	margin-top: 1rem;
+}
+.bio p {
+	font-size: clamp(1.1rem, 1.59vw, 1.45rem);
+	line-height: 1.52;
+	letter-spacing: -0.028em;
+}
+.bio strong {
+	display: block;
+	margin-bottom: 0.85rem;
+	max-width: 16em;
+	font-weight: 620;
+}
+.profile figure {
+	width: 108%;
+	justify-self: center;
+	mix-blend-mode: multiply;
+}
+.mountain {
+	width: 100%;
+}
+.work {
+	padding-top: 2.6rem;
+}
+.editions {
+	display: grid;
+	grid-template-columns: 24fr 46fr 24fr;
+	gap: 3%;
+	align-items: end;
+}
+.editions h3 {
+	font-size: clamp(1.9rem, 3.3vw, 3rem);
+}
+.story p {
+	color: var(--muted);
+	margin: 1rem 0;
+	font-size: clamp(1rem, 1.25vw, 1.2rem);
+	line-height: 1.53;
+}
+.small > span:last-child {
+	display: block;
+	margin-top: 0.75rem;
+	font-weight: 540;
+}
+.editions .photo {
+	border-radius: 8px;
+}
+@media (max-width: 1070px) {
+	:root {
+		--width: 89%;
+	}
+	.profile {
+		grid-template-columns: 43% 57%;
+	}
+	.actions {
+		gap: 1rem;
+		font-size: 0.93rem;
+	}
+	.lead {
+		padding: 4vw 0;
+	}
+	.editions {
+		grid-template-columns: 29fr 44fr 21fr;
+	}
+}
+@media (max-width: 870px) {
+	.profile {
+		grid-template-columns: 48% 52%;
+	}
+	.small > span:last-child {
+		font-size: 0.86rem;
+	}
+	.actions {
+		gap: 0.9rem;
+	}
+}
+@media (max-width: 730px) {
+	header {
+		height: 74px;
+	}
+	nav {
+		margin: 0;
+	}
+	.lead {
+		padding: 2rem 0 1.4rem;
+	}
+	h1.ts-title {
+		font-size: 17.5vw;
+		line-height: 0.97;
+	}
+	.profile {
+		grid-template-columns: 1fr;
+		margin-top: 1.5rem;
+		gap: 1.2rem;
+	}
+	.bio strong {
+		display: inline;
+	}
+	.profile figure {
+		max-width: 31rem;
+	}
+	.editions {
+		grid-template-columns: 1.4fr 1fr;
+		gap: 1.2rem 0.9rem;
+	}
+	.big {
+		grid-column: 1/-1;
+		grid-row: 1;
+	}
+	.story p {
+		font-size: 0.96rem;
+	}
+	.work {
+		padding-top: 2rem;
+	}
+}

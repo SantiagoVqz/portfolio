@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import Seo from '$lib/components/Seo.svelte';
 	import { postComponents } from '$lib/blog';
 	import { siteUrl, personalInfo } from '$lib/constants';
@@ -49,7 +50,7 @@
 </script>
 
 <Seo
-	title={`${post.title} — Santiago Vazquez`}
+	title={`${post.title} — Santiago Vázquez`}
 	description={post.description}
 	path={`/blog/${post.slug}`}
 	keywords={post.keywords}
@@ -65,7 +66,7 @@
 />
 
 <article class="post">
-	<a class="back-link" href="/blog" data-cursor-hover>← All posts</a>
+	<a class="back-link" href={resolve('/blog')} data-cursor-hover>← All posts</a>
 
 	<header class="post-header">
 		<div class="post-meta">
@@ -100,7 +101,11 @@
 {#if data.prev || data.next}
 	<nav class="post-pager" aria-label="More posts">
 		{#if data.prev}
-			<a class="pager-link prev" href="/blog/{data.prev.slug}" data-cursor-hover>
+			<a
+				class="pager-link prev"
+				href={resolve('/blog/[slug]', { slug: data.prev.slug })}
+				data-cursor-hover
+			>
 				<span class="pager-dir">← Older</span>
 				<span class="pager-title">{data.prev.title}</span>
 			</a>
@@ -108,7 +113,11 @@
 			<span></span>
 		{/if}
 		{#if data.next}
-			<a class="pager-link next" href="/blog/{data.next.slug}" data-cursor-hover>
+			<a
+				class="pager-link next"
+				href={resolve('/blog/[slug]', { slug: data.next.slug })}
+				data-cursor-hover
+			>
 				<span class="pager-dir">Newer →</span>
 				<span class="pager-title">{data.next.title}</span>
 			</a>
@@ -122,7 +131,11 @@
 		<ul class="related-list">
 			{#each data.related as rel (rel.slug)}
 				<li>
-					<a class="related-link" href="/blog/{rel.slug}" data-cursor-hover>
+					<a
+						class="related-link"
+						href={resolve('/blog/[slug]', { slug: rel.slug })}
+						data-cursor-hover
+					>
 						<span class="related-date">{formatShort(rel.date)}</span>
 						<span class="related-title">{rel.title}</span>
 						<span class="related-desc">{rel.description}</span>
@@ -145,7 +158,7 @@
 		letter-spacing: var(--tracking-wide);
 		text-transform: uppercase;
 		text-decoration: none;
-		color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+		color: color-mix(in srgb, var(--color-ink) 70%, transparent);
 		margin-bottom: 2.5rem;
 		transition: color var(--duration-normal) ease;
 	}
@@ -166,14 +179,14 @@
 		font-size: 0.72rem;
 		letter-spacing: var(--tracking-wide);
 		text-transform: uppercase;
-		color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+		color: color-mix(in srgb, var(--color-ink) 70%, transparent);
 		margin-bottom: 1.25rem;
 	}
 
 	h1 {
 		font-family: var(--font-headline);
 		font-size: clamp(2.25rem, 6vw, 3.5rem);
-		font-weight: 400;
+		font-weight: 610;
 		line-height: 1.05;
 		letter-spacing: var(--tracking-tight);
 		color: var(--color-ink);
@@ -223,7 +236,7 @@
 	.post-body :global(h2) {
 		font-family: var(--font-headline);
 		font-size: 1.75rem;
-		font-weight: 400;
+		font-weight: 610;
 		line-height: 1.2;
 		color: var(--color-ink);
 		margin: 2.75rem 0 1rem;
@@ -361,10 +374,6 @@
 		text-decoration: none;
 		color: inherit;
 		border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
-		transition: padding var(--duration-normal) var(--ease-smooth);
-	}
-	.related-link:hover {
-		padding-left: 0.75rem;
 	}
 	.related-date {
 		font-family: var(--font-data);
@@ -381,7 +390,7 @@
 		color: var(--color-ink);
 		transition: color var(--duration-normal) ease;
 	}
-	.related-link:hover .related-title {
+	.related-link:is(:hover, :focus-visible) .related-title {
 		color: var(--color-accent);
 	}
 	.related-desc {

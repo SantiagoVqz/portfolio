@@ -1,118 +1,170 @@
 import { test, expect } from '@playwright/test';
 
-const BASE_URL = 'http://localhost:5173';
+const base = process.env.PORTFOLIO_TEST_URL ?? 'http://localhost:5173';
+test.use({ reducedMotion: 'reduce' });
 
-test.describe('Navbar navigation buttons', () => {
-	test.beforeEach(async ({ page }) => {
-		await page.setViewportSize({ width: 1280, height: 720 });
-		await page.goto(BASE_URL, { waitUntil: 'networkidle' });
-		// Wait for page load animation to finish and transforms to clear
-		await page.waitForTimeout(3000);
-	});
-
-	test('all nav links are visible and clickable', async ({ page }) => {
-		const navLinks = ['Artifacts', 'Process', 'Archive', 'Contact'];
-
-		for (const label of navLinks) {
-			const link = page.locator('.navbar-links .nav-link', { hasText: label });
-			await expect(link).toBeVisible();
-
-			const href = await link.getAttribute('href');
-			expect(href).toBe(`#${label.toLowerCase()}`);
-		}
-	});
-
-	test('nav link hover shows underline animation and color change', async ({ page }) => {
-		const navLinks = ['Artifacts', 'Process', 'Archive', 'Contact'];
-
-		for (const label of navLinks) {
-			const link = page.locator('.navbar-links .nav-link', { hasText: label });
-			const linkLine = link.locator('.link-line');
-
-			// Before hover: scaleX(0) = matrix(0, 0, 0, 1, 0, 0)
-			const transformBefore = await linkLine.evaluate(
-				(el) => getComputedStyle(el).transform
-			);
-			expect(transformBefore).toContain('matrix(0');
-
-			// Real hover — no force needed now
-			await link.hover();
-			await page.waitForTimeout(600);
-
-			// After hover: transform should change
-			const transformAfter = await linkLine.evaluate(
-				(el) => getComputedStyle(el).transform
-			);
-			expect(transformBefore).not.toBe(transformAfter);
-
-			// Text color should be accent (#CC8B65 → rgb(204, 139, 101))
-			const textColor = await link.locator('.link-text').evaluate(
-				(el) => getComputedStyle(el).color
-			);
-			expect(textColor).toContain('204');
-		}
-	});
-
-	test('clicking nav links scrolls to corresponding sections', async ({ page }) => {
-		const sections = [
-			{ label: 'Artifacts', id: 'artifacts' },
-			{ label: 'Process', id: 'process' },
-			{ label: 'Archive', id: 'archive' },
-			{ label: 'Contact', id: 'contact' },
-		];
-
-		for (const section of sections) {
-			await page.evaluate(() => window.scrollTo(0, 0));
-			await page.waitForTimeout(500);
-
-			// Real click — no force
-			const link = page.locator('.navbar-links .nav-link', { hasText: section.label });
+for (const width of [390, 1440]) {
+	test(`portfolio navigation and employer controls at ${width}px`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 844 });
+		await page.goto(base);
+		await expect(page.locator('.pair a')).toHaveCount(2);
+		for (const [name, path, title] of [
+			['Writing', '/blog', 'Blog'],
+			['Work', '/work', 'Work'],
+			['Experience', '/experience', 'Experience']
+		]) {
+			const link = page
+				.getByRole('navigation', { name: 'Portfolio' })
+				.getByRole('link', { name, exact: true });
 			await link.click();
-			await page.waitForTimeout(2000);
-
-			const isInView = await page.evaluate((id) => {
-				const el = document.getElementById(id);
-				if (!el) return false;
-				const rect = el.getBoundingClientRect();
-				return rect.top < window.innerHeight && rect.bottom > 0;
-			}, section.id);
-			expect(isInView).toBe(true);
+			await expect(page).toHaveURL(base + path);
+			await expect(page.locator('h1')).toHaveText(title);
+			await expect(link).toHaveAttribute('aria-current', 'page');
+			expect(await page.evaluate(() => window.scrollY)).toBe(0);
+			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 		}
-	});
-
-	test('Contact Me button works and navigates to contact section', async ({ page }) => {
-		const ctaButton = page.locator('.navbar-cta.desktop-only');
-		await expect(ctaButton).toBeVisible();
-		await expect(ctaButton).toHaveText('Contact Me');
-
-		// Real click
-		await ctaButton.click();
-		await page.waitForTimeout(2000);
-
-		const isInView = await page.evaluate(() => {
-			const el = document.getElementById('contact');
-			if (!el) return false;
-			const rect = el.getBoundingClientRect();
-			return rect.top < window.innerHeight && rect.bottom > 0;
-		});
-		expect(isInView).toBe(true);
-	});
-
-	test('Contact Me button hover changes background color', async ({ page }) => {
-		const ctaButton = page.locator('.navbar-cta.desktop-only');
-
-		const bgBefore = await ctaButton.evaluate(
-			(el) => getComputedStyle(el).backgroundColor
+		await expect(page.locator('main article')).toHaveCount(3);
+		await page.getByRole('link', { name: /Read the Level8/ }).click();
+		await expect(page.getByRole('dialog')).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect(page).toHaveURL(base + '/experience');
+		const contact = page.getByRole('link', { name: 'Contact', exact: true });
+		const appearance = () =>
+			contact.evaluate((el) => {
+				const { color, backgroundColor, borderColor, textDecorationLine } = getComputedStyle(el);
+				return { color, backgroundColor, borderColor, textDecorationLine };
+			});
+		const initial = await appearance();
+		await contact.click();
+		const card = page.getByRole('dialog', { name: 'Let’s talk.' });
+		await expect(card).toBeVisible();
+		await expect(card.getByRole('button', { name: 'Close contact card' })).toHaveCSS(
+			'outline-style',
+			'none'
 		);
-		expect(bgBefore).toBe('rgb(54, 50, 47)');
-
-		// Real hover
-		await ctaButton.hover();
-		await page.waitForTimeout(500);
-
-		const bgAfter = await ctaButton.evaluate(
-			(el) => getComputedStyle(el).backgroundColor
+		await expect(card.getByRole('link', { name: 'Connect on LinkedIn' })).toHaveAttribute(
+			'href',
+			/linkedin.com/
 		);
-		expect(bgBefore).not.toBe(bgAfter);
+		await expect(card.getByRole('link', { name: /@gmail/ })).toHaveAttribute('href', /^mailto:/);
+		await page.keyboard.press('Escape');
+		await expect(contact).toBeFocused();
+		await expect(contact).toHaveCSS('outline-style', 'none');
+		expect(await appearance()).toEqual(initial);
+		await expect(page).toHaveURL(base + '/experience');
+		await page.getByText('Back to top').click();
+		await expect(page.locator('#top')).toBeInViewport();
+		await page.getByRole('link', { name: 'Santiago Vázquez home' }).click();
+		await page.locator('label[for="job-1"]').click();
+		await expect(page.locator('#experience article:visible h3')).toHaveText('CityFront AI');
+		await page.keyboard.press('ArrowRight');
+		await expect(page.locator('#experience article:visible h3')).toHaveText('John Deere');
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+		expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 	});
+}
+
+test('case studies support focus return, history and direct links', async ({ page }) => {
+	await page.goto(base, { waitUntil: 'networkidle' });
+	const project = page.locator('.pair a').first();
+	await project.press('Enter');
+	await expect(page.getByRole('dialog')).toContainText('Google Play');
+	await expect(page).toHaveURL(base + '/work/level8');
+	await page.keyboard.press('Escape');
+	await expect(project).toBeFocused();
+	await expect(page).toHaveURL(base + '/');
+	await page.goForward();
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await page.goBack();
+	await expect(project).toBeFocused();
+	await page.goForward();
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await page.reload();
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Level8');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('archive, category filters and selected writing retain their links', async ({ page }) => {
+	await page.goto(base, { waitUntil: 'networkidle' });
+	await page.getByText('All projects', { exact: false }).click();
+	await page.getByText('Browse by category').click();
+	await page.getByRole('link', { name: 'Startups' }).click();
+	await expect(page.locator('.project-row')).toHaveCount(2);
+	await page.locator('.project-row').filter({ hasText: 'Knot' }).click();
+	await expect(page.getByRole('link', { name: /Visit Knot/ })).toHaveAttribute(
+		'href',
+		'https://knot.tonta.mx/en/'
+	);
+	await page.getByRole('button', { name: 'Close case study' }).click();
+	await expect(page).toHaveURL(base + '/work?category=startup');
+	await page.getByRole('link', { name: 'Santiago Vázquez home' }).click();
+	await page.locator('.essays a').first().click();
+	await expect(page.locator('.post-body')).toBeVisible();
+});
+
+test('case studies and the employer switcher still work without JavaScript', async ({
+	browser
+}) => {
+	const page = await browser.newPage({ javaScriptEnabled: false });
+	try {
+		await page.goto(base);
+		await page.locator('label[for="job-2"]').click();
+		await expect(page.locator('#experience article:visible')).toContainText('John Deere');
+		await page.locator('.allwork').click();
+		await page.locator('.project-row').first().click();
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('AskEcho');
+	} finally {
+		await page.close();
+	}
+});
+
+test('motion is available and respects the system preference', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.goto(base);
+	await expect(page.locator('.mountain')).toHaveCSS('animation-name', 'print-mountain');
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await expect(page.locator('.mountain')).toHaveCSS('animation-name', 'none');
+});
+
+test('writing links stay in place on hover, including related reading', async ({ page }) => {
+	await page.goto(base + '/blog', { waitUntil: 'networkidle' });
+	for (const selector of ['.post-link', '.related-link']) {
+		const link = page.locator(selector).first();
+		await link.scrollIntoViewIfNeeded();
+		const heading = link.locator('.post-title, .related-title');
+		const before = await heading.boundingBox();
+		await link.hover();
+		await expect(heading).toHaveCSS('color', 'rgb(28, 75, 235)');
+		expect(await heading.boundingBox()).toEqual(before);
+		await link.click();
+		await expect(page).toHaveURL(/\/blog\/[^/]+$/);
+		await expect(page.locator('.post-body')).toBeVisible();
+	}
+});
+
+test('writing pagination and topic filters', async ({ page }) => {
+	await page.goto(base + '/blog', { waitUntil: 'networkidle' });
+	await page.getByRole('link', { name: /Next →/ }).click();
+	await expect(page).toHaveURL(base + '/blog?page=2');
+	await page.locator('.tag-filter').getByText('AI', { exact: true }).click();
+	await expect(page).toHaveURL(base + '/blog?tag=AI');
+	await page.locator('.tag-filter').getByText('All', { exact: true }).click();
+	await expect(page).toHaveURL(base + '/blog');
+	await expect(page.locator('.post-link')).toHaveCount(6);
+});
+
+test('section entrances and contact respect motion preferences', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.goto(base, { waitUntil: 'networkidle' });
+	for (const name of ['Experience', 'Work', 'Writing']) {
+		await page.getByRole('navigation', { name: 'Portfolio' }).getByRole('link', { name }).click();
+		await expect(page.locator('main header').first()).toHaveCSS('animation-name', 'page-in');
+	}
+	await page.locator('.contact').click();
+	const card = page.getByRole('dialog');
+	await expect(card).toHaveCSS('animation-name', /arrive$/);
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await expect(card).toHaveCSS('animation-name', 'none');
+	await card.getByRole('button', { name: 'Close contact card' }).click();
+	await expect(card).toBeHidden();
 });

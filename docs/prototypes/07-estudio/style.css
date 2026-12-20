@@ -1,0 +1,261 @@
+:root {
+	--body: Figtree, sans-serif;
+	--bg: #fdfdfc;
+	--width: min(83%, 1200px);
+	--blue: #1846d8;
+}
+header {
+	border: 0;
+}
+.lead {
+	padding: 3rem 0 4.2rem;
+}
+.headline {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+h1.ts-title {
+	font-size: min(7.65vw, 7rem);
+	font-weight: 610;
+	letter-spacing: -0.055em;
+	line-height: 1.1;
+	margin-left: -0.035em;
+}
+.location {
+	font-size: 1.03rem;
+	letter-spacing: -0.02em;
+	margin-top: 1.6rem;
+}
+.profile {
+	grid-template-columns: 56% 38%;
+	gap: 6%;
+	margin-top: 2.35rem;
+}
+.profile figure {
+	width: 107%;
+	justify-self: center;
+}
+.bio strong {
+	font-size: min(2.6vw, 2.35rem);
+	font-weight: 570;
+}
+.bio p button {
+	text-decoration: none;
+	color: var(--blue);
+}
+.ts-button {
+	background: var(--ink);
+}
+.ts-button:hover {
+	background: var(--blue);
+}
+.pair .photo {
+	aspect-ratio: 1.6;
+}
+.pair .desc {
+	font-size: 1.1rem;
+}
+.career {
+	background: transparent;
+}
+#roles article {
+	display: grid;
+	align-items: center;
+	grid-template-columns: 19% 25% 1fr;
+	gap: 5%;
+	padding: 2rem 0;
+}
+#roles article + article {
+	margin: 0;
+}
+#roles article:last-child {
+	padding-bottom: 0;
+}
+#roles .credit h3 {
+	font-size: clamp(1.7rem, 2.6vw, 2.6rem);
+	letter-spacing: -0.045em;
+	margin-bottom: 0.7rem;
+}
+#roles .credit strong {
+	font-weight: 550;
+}
+#roles .credit span {
+	color: var(--blue);
+}
+.case-link {
+	margin-top: 0.4rem;
+}
+.insight {
+	background: #eef3ff;
+}
+.insight .block {
+	border: none;
+}
+.insight h2 {
+	margin-bottom: 2.4rem;
+}
+.lens {
+	align-items: center;
+	gap: 7%;
+}
+.lens h3 {
+	font-size: clamp(1.8rem, 3.15vw, 3rem);
+	letter-spacing: -0.045em;
+	margin-bottom: 1rem;
+}
+.product {
+	aspect-ratio: 1.35;
+}
+.screens img {
+	width: 38%;
+}
+.essays {
+	grid-template-columns: 1fr 1fr;
+	gap: 2rem 4.5%;
+	align-items: center;
+}
+.essays a:first-child {
+	grid-row: span 2;
+}
+.essays a:first-child h3 {
+	font-size: clamp(1.8rem, 2.4vw, 2.3rem);
+}
+.essays a + a {
+	display: grid;
+	grid-template-columns: 36% 1fr;
+	align-items: center;
+	gap: 1.35rem;
+}
+.essays a + a img {
+	aspect-ratio: 1.22;
+}
+.essays a + a div {
+	padding-top: 0;
+}
+.essays a + a h3 {
+	font-size: clamp(1.22rem, 1.6vw, 1.52rem);
+}
+.closing {
+	text-align: center;
+	position: relative;
+	background: #e8efff;
+	isolation: isolate;
+}
+.contact-area {
+	border: 0;
+	padding-bottom: clamp(8rem, 16vw, 17rem);
+}
+.contact-area .actions {
+	justify-content: center;
+}
+.closing:before,
+.closing:after {
+	content: '';
+	width: 78%;
+	height: 80%;
+	position: absolute;
+	bottom: -21%;
+	left: -18%;
+	background: url(../01-monterrey/assets/monterrey.webp) center top/cover no-repeat;
+	mix-blend-mode: multiply;
+	z-index: -1;
+}
+.closing:after {
+	left: auto;
+	right: -10%;
+	bottom: -32%;
+	transform: scaleX(-1);
+}
+.closing footer {
+	border: none;
+	color: var(--ink);
+	background: #fbfbfa;
+	padding-inline: 1.5rem;
+	border-radius: 12px 12px 0 0;
+}
+@media (max-width: 1060px) {
+	:root {
+		--width: 89%;
+	}
+	.profile {
+		grid-template-columns: 51% 45%;
+		gap: 4%;
+	}
+	.location {
+		font-size: 0.93rem;
+	}
+	.lead {
+		padding: 2.5rem 0 3.3rem;
+	}
+	#roles article {
+		grid-template-columns: 18% 26% 1fr;
+		gap: 3%;
+	}
+}
+@media (max-width: 730px) {
+	.lead {
+		padding: 1.9rem 0 2.8rem;
+	}
+	.headline {
+		display: block;
+	}
+	h1.ts-title {
+		font-size: 11.45vw;
+	}
+	.location {
+		margin-top: 0.7rem;
+	}
+	.profile {
+		grid-template-columns: 1fr;
+		gap: 1.4rem;
+		margin-top: 1.5rem;
+	}
+	.profile figure {
+		max-width: 480px;
+	}
+	.bio strong {
+		font-size: 1.55rem;
+		margin-bottom: 0.7rem;
+	}
+	#roles article {
+		grid-template-columns: 29% 1fr;
+		gap: 1rem 5%;
+		padding: 1.6rem 0;
+	}
+	#roles article > div:last-child {
+		grid-column: 1/-1;
+	}
+	#roles article strong {
+		font-size: 0.97rem;
+		margin-bottom: 0.4rem;
+	}
+	#roles .credit h3 {
+		margin-bottom: 0.35rem;
+	}
+	#roles article:first-child {
+		padding-top: 0.6rem;
+	}
+	.lens,
+	.essays {
+		grid-template-columns: 1fr;
+		gap: 1.7rem;
+	}
+	.essays a + a {
+		gap: 1rem;
+		grid-template-columns: 30% 1fr;
+	}
+	.essays a + a h3 {
+		font-size: 1.12rem;
+	}
+	.closing:before,
+	.closing:after {
+		bottom: -26%;
+	}
+	.closing footer {
+		font-size: 0.76rem;
+		gap: 0.6rem;
+		padding-inline: 0.6rem;
+	}
+}

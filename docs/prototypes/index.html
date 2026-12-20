@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Santiago Vázquez · Portfolio studies</title>
+		<style>
+			@font-face {
+				font-family: Manrope;
+				src: url(01-monterrey/assets/manrope.woff2);
+				font-weight: 200 800;
+			}
+			* {
+				box-sizing: border-box;
+				margin: 0;
+			}
+			body {
+				background: #eef1f5;
+				color: #12151b;
+				font:
+					540 16px/1.45 Manrope,
+					sans-serif;
+				max-width: 1860px;
+				margin: auto;
+				padding: clamp(1rem, 3.4vw, 4rem);
+			}
+			header,
+			.caption,
+			nav {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+			}
+			header {
+				flex-wrap: wrap;
+				margin-bottom: 2rem;
+			}
+			h1 {
+				font-size: clamp(1.7rem, 3vw, 2.6rem);
+				line-height: 1.1;
+				font-weight: 660;
+				letter-spacing: -0.05em;
+			}
+			p {
+				font-size: 0.95rem;
+				color: #525a69;
+				margin-top: 0.4rem;
+			}
+			nav {
+				border-radius: 32px;
+				padding: 4px;
+				background: white;
+				gap: 0.25rem;
+			}
+			button,
+			a {
+				font:
+					640 0.9rem Manrope,
+					sans-serif;
+				border: 0;
+				cursor: pointer;
+				text-decoration: none;
+			}
+			button {
+				padding: 0.7rem 1.3rem;
+				background: transparent;
+				border-radius: 25px;
+				color: #232c45;
+			}
+			button[aria-pressed='true'] {
+				background: #1649e6;
+				color: white;
+			}
+			a {
+				color: #1344d3;
+				padding: 0.6rem 0;
+			}
+			a:hover {
+				text-decoration: underline;
+			}
+			main {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 2rem;
+			}
+			h2 {
+				font-size: 1.23rem;
+				letter-spacing: -0.04em;
+			}
+			.caption {
+				margin-bottom: 0.5rem;
+			}
+			.viewport {
+				width: 100%;
+				overflow: hidden;
+				border-radius: 10px;
+				background: white;
+				box-shadow: 0 2px 9px #162d5a0c;
+			}
+			iframe {
+				display: block;
+				border: 0;
+				transform-origin: left top;
+			}
+			.phone main {
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				gap: 1.2rem;
+			}
+			.phone section {
+				width: 100%;
+				max-width: 390px;
+				justify-self: center;
+			}
+			@media (max-width: 1110px) {
+				.phone main {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+					max-width: 816px;
+					margin: auto;
+				}
+			}
+			@media (max-width: 730px) {
+				main,
+				.phone main {
+					grid-template-columns: 100%;
+					gap: 1.5rem;
+				}
+				header {
+					margin-bottom: 1.3rem;
+				}
+			}
+			.toolbar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+				flex-wrap: wrap;
+				margin-bottom: 1.5rem;
+			}
+			#jump {
+				background: transparent;
+				justify-content: flex-start;
+				flex-wrap: wrap;
+				padding: 0;
+			}
+			#jump button {
+				border-radius: 0.6rem;
+				padding: 0.7rem 0.95rem;
+			}
+			#jump button[aria-pressed='true'] {
+				background: white;
+				color: #1543cf;
+				box-shadow: 0 1px 4px #1232;
+			}
+			label {
+				display: flex;
+				align-items: center;
+				gap: 0.65rem;
+				font-size: 0.9rem;
+			}
+			select {
+				font: inherit;
+				padding: 0.48rem;
+				border-radius: 0.6rem;
+				color: inherit;
+				border: 1px solid #c2c8d4;
+				background: white;
+			}
+			@media (min-width: 731px) {
+				.phone.combined main {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+					max-width: 816px;
+					margin: auto;
+				}
+			}
+			body.trio main {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 1.3rem;
+			}
+			body.phone.trio main {
+				max-width: 1230px;
+				margin: auto;
+			}
+			@media (max-width: 980px) {
+				body.trio main {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+			}
+			@media (max-width: 730px) {
+				body.trio main {
+					grid-template-columns: 100%;
+				}
+				#jump button {
+					font-size: 0.84rem;
+					padding: 0.65rem 0.6rem;
+				}
+				.toolbar {
+					gap: 0.7rem;
+				}
+				header {
+					gap: 1.25rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div>
+				<h1>Portfolio studies</h1>
+				<p>Jump to a section in every preview, or open one design at full size.</p>
+			</div>
+			<nav id="sizes" aria-label="Preview width">
+				<button aria-pressed="true">Desktop</button><button aria-pressed="false">Phone</button>
+			</nav>
+		</header>
+		<div class="toolbar">
+			<nav id="jump" aria-label="Compare sections">
+				<button data-anchor="top">Intro</button>
+				<button data-anchor="work">Selected work</button>
+				<button data-anchor="experience">Experience</button>
+				<button data-anchor="studio">Spotlight</button>
+				<button data-anchor="skills">Skills</button>
+				<button data-anchor="writing">Writing</button>
+				<button data-anchor="contact">Contact</button>
+			</nav>
+			<label
+				>Collection
+				<select id="round">
+					<option value="combined">Cima + source design</option>
+					<option value="new">Cumbre, Vista &amp; Estudio</option>
+					<option value="original">Original four</option>
+					<option value="all">All eight</option>
+				</select></label
+			>
+		</div>
+		<main></main>
+		<script>
+			const original = ['01-monterrey', '02-touchline', '03-sierra', '04-ridgeline'];
+			const current = ['05-cumbre', '06-vista', '07-estudio'];
+			const combined = '08-cima';
+			const sources = {
+				top: '05-cumbre',
+				work: '06-vista',
+				experience: '06-vista',
+				skills: '06-vista',
+				studio: '07-estudio',
+				writing: '06-vista',
+				contact: '05-cumbre'
+			};
+			const collections = {
+				get combined() {
+					return [combined, sources[part]];
+				},
+				new: current,
+				original,
+				all: [combined, ...current, ...original]
+			};
+			const grid = document.querySelector('main');
+			const sizes = document.querySelectorAll('#sizes button');
+			const shortcuts = document.querySelectorAll('#jump button');
+			const round = document.querySelector('#round');
+			const state = new URLSearchParams(location.hash.slice(1));
+			round.value = Object.hasOwn(collections, state.get('set')) ? state.get('set') : 'combined';
+			let part = Array.from(shortcuts).some((b) => b.dataset.anchor === state.get('part'))
+				? state.get('part')
+				: 'top';
+			let phone = state.has('phone');
+			function store() {
+				const settings = new URLSearchParams();
+				settings.set('set', round.value);
+				settings.set('part', part);
+				if (phone) settings.set('phone', '1');
+				history.replaceState(null, '', '#' + settings);
+			}
+			function jump() {
+				shortcuts.forEach((btn) =>
+					btn.setAttribute('aria-pressed', String(btn.dataset.anchor === part))
+				);
+				for (const frame of grid.querySelectorAll('iframe')) {
+					const id = frame.dataset.dir;
+					let anchor = part;
+
+					if (id === '01-monterrey') {
+						if (part === 'work') anchor = 'selected';
+						if (part === 'top') anchor = 'home';
+					}
+					const url = id + '/index.html#' + anchor;
+					frame.closest('section').querySelector('a').href = url;
+					frame.src = url;
+				}
+				store();
+			}
+			function build() {
+				document.body.classList.toggle('trio', round.value === 'new');
+				document.body.classList.toggle('combined', round.value === 'combined');
+				for (const key of ['skills', 'studio']) {
+					const unavailable = round.value === 'original' || round.value === 'all';
+					if (unavailable && part === key) part = 'experience';
+					document.querySelector('[data-anchor="' + key + '"]').hidden = unavailable;
+				}
+				grid.replaceChildren();
+				for (const dir of collections[round.value]) {
+					const name = dir[3].toUpperCase() + dir.slice(4);
+					const section = document.createElement('section');
+					section.innerHTML = `<div class="caption"><h2>${name}</h2><a target="_blank" rel="noopener" aria-label="Open ${name} in a new tab">Open design</a></div>
+ <div class="viewport"><iframe title="${name} preview" data-dir="${dir}"></iframe></div>`;
+					grid.append(section);
+				}
+				fit();
+				jump();
+			}
+			function fit() {
+				const phone = document.body.classList.contains('phone');
+				const w = phone ? 390 : 1440,
+					h = phone ? 844 : 930;
+				for (const frame of document.querySelectorAll('iframe')) {
+					const scale = frame.parentElement.clientWidth / w;
+					frame.width = w;
+					frame.height = h;
+					frame.style.transform = 'scale(' + scale + ')';
+					frame.parentElement.style.height = h * scale + 'px';
+				}
+			}
+			function resize(usePhone) {
+				phone = usePhone;
+				document.body.classList.toggle('phone', phone);
+				sizes.forEach((b, i) => b.setAttribute('aria-pressed', String(Boolean(i) === phone)));
+				fit();
+			}
+			sizes.forEach(
+				(b, i) =>
+					(b.onclick = () => {
+						resize(Boolean(i));
+						jump();
+					})
+			);
+			shortcuts.forEach(
+				(b) =>
+					(b.onclick = () => {
+						const previous = part;
+						part = b.dataset.anchor;
+						if (round.value === 'combined' && sources[previous] !== sources[part]) build();
+						else jump();
+					})
+			);
+			round.onchange = build;
+			resize(phone);
+			build();
+			new ResizeObserver(fit).observe(grid);
+		</script>
+	</body>
+</html>

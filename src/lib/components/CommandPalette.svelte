@@ -14,20 +14,74 @@
 	let open = $state(false);
 	let query = $state('');
 	let selectedIndex = $state(0);
-	let inputRef = $state<HTMLInputElement>();
-	let dialogRef = $state<HTMLDialogElement>();
+
+	let dialogRef: HTMLDialogElement | undefined;
 	let isTouchDevice = $state(false);
 
 	const actions: Action[] = [
-		{ id: 'hero', label: 'Go to Hero', category: 'Navigate', icon: '◎', action: () => navigate('#hero') },
-		{ id: 'artifacts', label: 'Go to Work', category: 'Navigate', icon: '◈', action: () => navigate('#artifacts') },
-		{ id: 'process', label: 'Go to Tech Stack', category: 'Navigate', icon: '⚙', action: () => navigate('#process') },
-		{ id: 'archive', label: 'Go to Journey', category: 'Navigate', icon: '✧', action: () => navigate('#archive') },
-		{ id: 'contact', label: 'Go to Contact', category: 'Navigate', icon: '◆', action: () => navigate('#contact') },
-		{ id: 'email', label: 'Copy Email Address', category: 'Actions', icon: '✉', action: () => copyEmail() },
-		{ id: 'resume', label: 'Download Resume', category: 'Actions', icon: '↓', action: () => downloadResume() },
-		{ id: 'github', label: 'Open GitHub', category: 'External', icon: '⌘', action: () => openExternal(personalInfo.social.github) },
-		{ id: 'linkedin', label: 'Open LinkedIn', category: 'External', icon: '◎', action: () => openExternal(personalInfo.social.linkedin) },
+		{
+			id: 'hero',
+			label: 'Go to Hero',
+			category: 'Navigate',
+			icon: '◎',
+			action: () => navigate('#hero')
+		},
+		{
+			id: 'artifacts',
+			label: 'Go to Work',
+			category: 'Navigate',
+			icon: '◈',
+			action: () => navigate('#work')
+		},
+		{
+			id: 'process',
+			label: 'Go to Tech Stack',
+			category: 'Navigate',
+			icon: '⚙',
+			action: () => navigate('#skills')
+		},
+		{
+			id: 'archive',
+			label: 'Go to Experience',
+			category: 'Navigate',
+			icon: '✧',
+			action: () => navigate('#experience')
+		},
+		{
+			id: 'contact',
+			label: 'Go to Contact',
+			category: 'Navigate',
+			icon: '◆',
+			action: () => navigate('#contact')
+		},
+		{
+			id: 'email',
+			label: 'Copy Email Address',
+			category: 'Actions',
+			icon: '✉',
+			action: () => copyEmail()
+		},
+		{
+			id: 'resume',
+			label: 'Download Resume',
+			category: 'Actions',
+			icon: '↓',
+			action: () => downloadResume()
+		},
+		{
+			id: 'github',
+			label: 'Open GitHub',
+			category: 'External',
+			icon: '⌘',
+			action: () => openExternal(personalInfo.social.github)
+		},
+		{
+			id: 'linkedin',
+			label: 'Open LinkedIn',
+			category: 'External',
+			icon: '◎',
+			action: () => openExternal(personalInfo.social.linkedin)
+		}
 	];
 
 	// Fuzzy filter
@@ -35,20 +89,14 @@
 		if (!query.trim()) return actions;
 		const q = query.toLowerCase();
 		return actions.filter(
-			a => a.label.toLowerCase().includes(q) || a.category.toLowerCase().includes(q)
+			(a) => a.label.toLowerCase().includes(q) || a.category.toLowerCase().includes(q)
 		);
-	});
-
-	// Reset selection when filter changes
-	$effect(() => {
-		filteredActions; // subscribe
-		selectedIndex = 0;
 	});
 
 	function navigate(href: string) {
 		close();
 		const el = document.querySelector(href);
-		el?.scrollIntoView({ behavior: 'smooth' });
+		el?.scrollIntoView();
 	}
 
 	function copyEmail() {
@@ -79,7 +127,6 @@
 		query = '';
 		selectedIndex = 0;
 		dialogRef?.showModal();
-		setTimeout(() => inputRef?.focus(), 50);
 	}
 
 	function close() {
@@ -118,6 +165,7 @@
 			window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
 		const handleGlobalKeydown = (e: KeyboardEvent) => {
+			if (!open && document.querySelector('dialog[open]')) return;
 			if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
 				e.preventDefault();
 				toggle();
@@ -131,10 +179,16 @@
 
 {#if !isTouchDevice}
 	<dialog
-		bind:this={dialogRef}
+		{@attach (node) => {
+			dialogRef = node;
+			return () => {
+				dialogRef = undefined;
+			};
+		}}
 		class="palette-dialog"
 		onclick={handleBackdropClick}
 		onkeydown={handleKeydown}
+		onclose={() => (open = false)}
 		aria-modal="true"
 		aria-label="Command palette"
 	>
@@ -144,8 +198,11 @@
 				<div class="palette-search">
 					<span class="search-icon">⌘</span>
 					<input
-						bind:this={inputRef}
+						{@attach (input) => {
+							input.focus();
+						}}
 						bind:value={query}
+						oninput={() => (selectedIndex = 0)}
 						type="text"
 						placeholder="Type a command..."
 						class="search-input"
@@ -163,7 +220,7 @@
 							class="palette-item"
 							class:selected={isSelected}
 							onclick={() => action.action()}
-							onmouseenter={() => selectedIndex = i}
+							onpointermove={() => (selectedIndex = i)}
 							role="option"
 							aria-selected={isSelected}
 						>

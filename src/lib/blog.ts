@@ -25,6 +25,8 @@ export interface Frontmatter {
 	author?: string;
 	/** Drafts are excluded from listings, sitemap, and RSS */
 	draft?: boolean;
+	/** An earlier version retained for inbound links only. */
+	redirectTo?: string;
 }
 
 export interface PostMeta extends Frontmatter {
@@ -79,7 +81,7 @@ export const postComponents: Record<string, Component> = Object.fromEntries(
 	Object.entries(modules).map(([path, mod]) => [slugFromPath(path), mod.default])
 );
 
-const isPublished = (p: PostMeta) => !p.draft;
+const isPublished = (p: PostMeta) => !p.draft && !p.redirectTo;
 
 /** Published posts only (drafts hidden), newest first. */
 export function getPublishedPosts(): PostMeta[] {

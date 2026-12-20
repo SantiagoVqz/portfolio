@@ -8,7 +8,7 @@ keywords:
   - Engineering
   - Product
 author: 'Santiago Vázquez Villarreal'
-draft: false
+redirectTo: 'ai-hardware-story-splitting'
 ---
 
 AI's hardware story is being told in two directions this week, and most coverage is only tracking one. The "memory shortage" framing — frontier workloads outrunning datacenter capacity — is real. The other half of the story, harder to spot in headlines, is that capable open models keep collapsing into commodity hardware already sitting in everyone's racks. Both moves landed on the same day. Both are real. What changes once you hold them together is what you should actually budget for in 2026 and 2027.

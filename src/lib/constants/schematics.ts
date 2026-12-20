@@ -158,10 +158,10 @@ export function edgeGeometry(nodes: SchematicNode[], edge: SchematicEdge): EdgeG
 export const schematics: Record<string, SchematicDef> = {
 	echo: {
 		id: 'echo',
-		title: 'Echo — retrieval-grounded city assistant',
+		title: 'AskEcho — city services assistant',
 		nodes: [
 			{ id: 'residents', kind: 'users', x: 46, y: 168, w: 80, h: 48, label: 'Residents' },
-			{ id: 'widget', kind: 'browser', x: 172, y: 134, w: 168, h: 118, label: 'Echo widget', sub: 'embeds in any city site', accent: 'clay' },
+			{ id: 'widget', kind: 'browser', x: 172, y: 134, w: 168, h: 118, label: 'AskEcho widget', sub: 'embeds in any city site', accent: 'clay' },
 			{ id: 'agents', kind: 'box', x: 428, y: 88, w: 172, h: 60, label: 'Agent layer', sub: 'RAG + tools' },
 			{ id: 'knowledge', kind: 'db', x: 444, y: 236, w: 140, h: 86, label: 'City knowledge', accent: 'sage' },
 			{ id: 'requests', kind: 'pill', x: 188, y: 322, w: 168, h: 42, label: '311 requests', accent: 'sage' }
@@ -176,10 +176,10 @@ export const schematics: Record<string, SchematicDef> = {
 
 	knot: {
 		id: 'knot',
-		title: 'KNOT — wedding planning SaaS',
+		title: 'Knot — wedding planning',
 		nodes: [
 			{ id: 'couples', kind: 'users', x: 46, y: 58, w: 90, h: 48, label: 'Couples & guests' },
-			{ id: 'app', kind: 'browser', x: 196, y: 44, w: 168, h: 118, label: 'KNOT', sub: 'bilingual SaaS', accent: 'clay' },
+			{ id: 'app', kind: 'browser', x: 196, y: 44, w: 168, h: 118, label: 'Knot', sub: 'English · Spanish', accent: 'clay' },
 			{ id: 'engine', kind: 'box', x: 430, y: 44, w: 170, h: 56, label: 'RSVP engine' },
 			{ id: 'whatsapp', kind: 'pill', x: 430, y: 146, w: 170, h: 44, label: 'WhatsApp API', accent: 'sage' },
 			{ id: 'stripe', kind: 'pill', x: 430, y: 218, w: 170, h: 44, label: 'Stripe billing', accent: 'sage' },
@@ -188,27 +188,27 @@ export const schematics: Record<string, SchematicDef> = {
 		edges: [
 			{ from: 'couples', to: 'app', fromSide: 'right', toSide: 'left' },
 			{ from: 'app', to: 'engine', fromSide: 'right', toSide: 'left', fromShift: -31 },
-			{ from: 'engine', to: 'whatsapp', fromSide: 'bottom', toSide: 'top', label: 'auto-notify' },
+			{ from: 'engine', to: 'whatsapp', fromSide: 'bottom', toSide: 'top', label: 'invitations' },
 			{ from: 'app', to: 'stripe', fromSide: 'right', toSide: 'left', fromShift: 34, dashed: true },
 			{ from: 'app', to: 'db', fromSide: 'bottom', toSide: 'top', label: 'tenant data' }
 		]
 	},
 
-	piggy: {
-		id: 'piggy',
-		title: 'Piggy — personal finance app',
+	level8: {
+		id: 'level8',
+		title: 'Level8 — player app',
 		nodes: [
-			{ id: 'budgets', kind: 'pill', x: 40, y: 66, w: 140, h: 42, label: 'Budgets' },
-			{ id: 'goals', kind: 'pill', x: 40, y: 148, w: 140, h: 42, label: 'Goals' },
-			{ id: 'splits', kind: 'pill', x: 40, y: 230, w: 140, h: 42, label: 'Group splits' },
-			{ id: 'app', kind: 'device', x: 252, y: 44, w: 128, h: 240, label: 'Piggy', sub: 'iOS · Android', accent: 'clay' },
+			{ id: 'invites', kind: 'pill', x: 40, y: 66, w: 140, h: 42, label: 'Invitations' },
+			{ id: 'wellness', kind: 'pill', x: 40, y: 148, w: 140, h: 42, label: 'Check-ins' },
+			{ id: 'metrics', kind: 'pill', x: 40, y: 230, w: 140, h: 42, label: 'Progress' },
+			{ id: 'app', kind: 'device', x: 252, y: 44, w: 128, h: 240, label: 'Level8', sub: 'iOS · Android', accent: 'clay' },
 			{ id: 'api', kind: 'box', x: 466, y: 72, w: 140, h: 58, label: 'FastAPI' },
 			{ id: 'db', kind: 'db', x: 466, y: 204, w: 140, h: 86, label: 'Postgres' }
 		],
 		edges: [
-			{ from: 'budgets', to: 'app', fromSide: 'right', toSide: 'left', toShift: -77, dashed: true, arrow: false },
-			{ from: 'goals', to: 'app', fromSide: 'right', toSide: 'left', toShift: 5, dashed: true, arrow: false },
-			{ from: 'splits', to: 'app', fromSide: 'right', toSide: 'left', toShift: 87, dashed: true, arrow: false },
+			{ from: 'invites', to: 'app', fromSide: 'right', toSide: 'left', toShift: -77, dashed: true, arrow: false },
+			{ from: 'wellness', to: 'app', fromSide: 'right', toSide: 'left', toShift: 5, dashed: true, arrow: false },
+			{ from: 'metrics', to: 'app', fromSide: 'right', toSide: 'left', toShift: 87, dashed: true, arrow: false },
 			{ from: 'app', to: 'api', fromSide: 'right', toSide: 'left', fromShift: -63, label: 'sync' },
 			{ from: 'api', to: 'db', fromSide: 'bottom', toSide: 'top' }
 		]
@@ -283,7 +283,7 @@ export const schematics: Record<string, SchematicDef> = {
 
 	tonta: {
 		id: 'tonta',
-		title: 'Tonta — idea to shipped product',
+		title: 'Tonta — software studio',
 		nodes: [
 			{ id: 'brief', kind: 'users', x: 46, y: 58, w: 90, h: 48, label: 'Idea / brief' },
 			{ id: 'studio', kind: 'browser', x: 196, y: 44, w: 168, h: 116, label: 'Tonta', sub: 'product studio', accent: 'clay' },
@@ -297,7 +297,7 @@ export const schematics: Record<string, SchematicDef> = {
 			{ from: 'studio', to: 'web', fromSide: 'right', toSide: 'left', fromShift: -42 },
 			{ from: 'studio', to: 'mobile', fromSide: 'right', toSide: 'left', fromShift: 34 },
 			{ from: 'studio', to: 'ai', fromSide: 'right', toSide: 'left', fromShift: 48, bend: 404 },
-			{ from: 'studio', to: 'shipped', fromSide: 'bottom', toSide: 'top', dashed: true, label: 'ships, fast' }
+			{ from: 'studio', to: 'shipped', fromSide: 'bottom', toSide: 'top', dashed: true, label: 'release' }
 		]
 	},
 

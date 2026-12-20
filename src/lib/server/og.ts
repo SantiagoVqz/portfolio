@@ -91,7 +91,7 @@ export async function renderOgImage({
 					textTransform: 'uppercase',
 					color: CLAY
 				},
-				'Santiago Vazquez · Blog'
+				'Santiago Vázquez · Writing'
 			),
 			// Title
 			el(

@@ -1,0 +1,757 @@
+.portfolio {
+	font:
+		440 1rem/1.48 'Public Sans',
+		sans-serif;
+}
+.ts-title {
+	font-family: var(--font-headline);
+}
+.ts-title span {
+	color: var(--blue);
+}
+.bio p {
+	letter-spacing: -0.022em;
+	color: var(--muted);
+	text-wrap: pretty;
+}
+.bio p a {
+	color: var(--ink);
+}
+.lead {
+	font: 500 1rem/1.48 var(--body);
+	display: grid;
+	align-items: center;
+	grid-template-columns: 44% 56%;
+	padding: clamp(3.75rem, 5.65vw, 5.5rem) 0;
+}
+.bio {
+	position: relative;
+	z-index: 1;
+}
+.role,
+.location {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	font-size: 0.96rem;
+	color: var(--blue);
+	font-weight: 620;
+}
+.role {
+	gap: 0.75rem;
+	font-size: 1.06rem;
+}
+.role::before {
+	content: '';
+	height: 2px;
+	width: 2rem;
+	background: var(--blue);
+}
+h1.ts-title {
+	font-size: min(8.55vw, 7.8rem);
+	line-height: 0.93;
+	font-weight: 610;
+	letter-spacing: -0.06em;
+	margin: 1.15rem 0 1.65rem -0.045em;
+}
+.lead > div + div {
+	width: 106%;
+	justify-self: center;
+}
+.location {
+	justify-content: center;
+	font:
+		400 0.77rem/1.5 Plex,
+		monospace;
+	letter-spacing: 0.02em;
+	margin-top: 0.5rem;
+}
+.location span {
+	border-left: 1px solid #b5beca;
+	margin-left: 0.6rem;
+	padding-left: 1rem;
+}
+.canvas::after {
+	content: '';
+	position: absolute;
+	inset: 5%;
+	background:
+		var(--cross) left top,
+		var(--cross) right top,
+		var(--cross) left bottom,
+		var(--cross) right bottom;
+	--cross: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' width='12' height='12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 0v12M0 6h12' stroke='%2391a2bd'/%3E%3C/svg%3E")
+		no-repeat;
+}
+.location {
+	color: var(--muted);
+}
+.location svg {
+	color: var(--blue);
+}
+.lead figure,
+.print {
+	mix-blend-mode: multiply;
+}
+.mountain {
+	width: 100%;
+}
+.lead .bio p {
+	font-size: clamp(1.05rem, 1.39vw, 1.27rem);
+	line-height: 1.55;
+	max-width: 23em;
+}
+.canvas {
+	position: relative;
+	display: grid;
+	place-items: center;
+}
+.canvas::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(#c8d2e8 0.9px, transparent 1.1px) center/16px 16px;
+	mask-image: linear-gradient(transparent, #0009 25%, #0009 70%, transparent);
+}
+.canvas img {
+	mix-blend-mode: multiply;
+}
+
+.section-head {
+	margin-bottom: 2rem;
+	gap: 1rem;
+}
+.section-head :is(a, button) {
+	font-size: 0.98rem;
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	font-weight: 620;
+	min-height: 44px;
+}
+.section-head :is(span, svg) {
+	color: var(--blue);
+	font-size: 1.35em;
+}
+.section-head svg {
+	width: 1em;
+}
+.work {
+	position: relative;
+	--top: 2.7rem;
+	padding-top: var(--top);
+}
+.work > .section-head {
+	min-height: 44px;
+}
+.allwork {
+	position: absolute;
+	top: var(--top);
+	right: 0;
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	min-height: 44px;
+	cursor: pointer;
+	font-size: 0.98rem;
+	font-weight: 620;
+	list-style: none;
+}
+.allwork::-webkit-details-marker {
+	display: none;
+}
+.allwork:hover {
+	color: var(--blue);
+}
+.allwork span {
+	color: var(--blue);
+	font-size: 1.35em;
+}
+#other:focus {
+	outline: none;
+}
+@media (max-width: 730px) {
+	.allwork {
+		font-size: 0.85rem;
+		gap: 0.33rem;
+	}
+}
+@media (max-width: 360px) {
+	.allwork {
+		font-size: 0.8rem;
+	}
+}
+#archive {
+	scroll-margin-top: 1rem;
+}
+.pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1.25rem, 2.15vw, 2rem);
+}
+.pair a {
+	align-self: start;
+}
+.pair .photo {
+	aspect-ratio: 1.7;
+	border-radius: 14px;
+}
+.pair strong {
+	display: flex;
+	gap: 0.45rem;
+	align-items: center;
+	font-size: clamp(1.4rem, 2vw, 1.8rem);
+	font-weight: 640;
+	letter-spacing: -0.045em;
+	margin: 1.12rem 0 0.38rem;
+}
+.pair .desc {
+	display: block;
+	color: var(--muted);
+	max-width: 48ch;
+	line-height: 1.6;
+	font-size: 1.045rem;
+}
+#other {
+	margin-top: 3rem;
+}
+#other .section-head {
+	flex-wrap: wrap;
+	gap: 0.25rem 1.5rem;
+}
+.photo {
+	display: grid;
+	place-items: center;
+	position: relative;
+	overflow: hidden;
+	background: #122022;
+	width: 100%;
+	container-type: inline-size;
+}
+.photo .back {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0.84;
+}
+.knot .back {
+	opacity: 0.74;
+}
+.pair a:hover .back {
+	opacity: 0.67;
+}
+.wordmark {
+	position: relative;
+	width: 33%;
+}
+.knot-logo {
+	position: relative;
+	color: white;
+	font:
+		normal 16cqw/1 'Times New Roman',
+		serif;
+	letter-spacing: -0.075em;
+}
+.career .block,
+#skills {
+	border: 0;
+}
+#experience article p,
+.tools p,
+.feature-story p,
+.education p {
+	font-size: clamp(1rem, 1.22vw, 1.13rem);
+	line-height: 1.64;
+	color: var(--muted);
+	max-width: 54ch;
+}
+#experience article strong {
+	display: block;
+	font-weight: 620;
+	margin-bottom: 0.64rem;
+	letter-spacing: -0.01em;
+}
+.case-link {
+	display: inline-block;
+	margin-top: 1rem;
+	min-height: 2.75rem;
+	color: var(--blue);
+	font-weight: 640;
+}
+.case-link:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+.tools {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 3%;
+	margin-top: 2.75rem;
+}
+.tools h3 {
+	font-size: clamp(1.17rem, 1.52vw, 1.36rem);
+	margin: 1.25rem 0 0.75rem;
+	letter-spacing: -0.03em;
+}
+.tools p {
+	font-size: 1rem;
+}
+.tools svg {
+	color: var(--blue);
+}
+.essays a {
+	display: block;
+}
+.essays img {
+	width: 100%;
+	aspect-ratio: 1.85;
+	object-fit: cover;
+}
+.essays time,
+.featured-job span {
+	display: block;
+	font-size: 0.91rem;
+	color: var(--muted);
+	font-weight: 510;
+	letter-spacing: 0;
+}
+.essays h3 {
+	margin-top: 0.45rem;
+	line-height: 1.25;
+	font-size: clamp(1.2rem, 1.85vw, 1.65rem);
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+.essays .caption {
+	padding-top: 1.25rem;
+}
+.essays,
+.lens {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	column-gap: 2rem;
+}
+.product {
+	width: 100%;
+	aspect-ratio: 1.55;
+	overflow: hidden;
+	position: relative;
+	border-radius: 14px;
+	background:
+		linear-gradient(140deg, #06183854, #011324c4),
+		url(/cima/net.webp) center/cover;
+}
+.screens {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	justify-content: center;
+	gap: 5%;
+	padding-top: 9%;
+	align-items: start;
+}
+.screens img {
+	width: 34%;
+	height: auto;
+	border-radius: 15%/7%;
+	border: 4px solid #141b25;
+	box-shadow:
+		0 0 0 1.5px #8995a3,
+		0 12px 35px #03152a66;
+}
+.screens img + img {
+	margin-top: 9%;
+}
+.career {
+	--career-bg: #f2f4f8;
+	background: var(--career-bg);
+}
+
+#experience {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: 1.6rem;
+	row-gap: 2.5rem;
+}
+#experience h2 {
+	margin-right: auto;
+}
+#experience fieldset {
+	display: contents;
+}
+#experience label {
+	padding: 0.75rem 0.1rem;
+	cursor: pointer;
+	color: #555e70;
+	border-bottom: 2px solid transparent;
+	font-weight: 550;
+}
+#experience input:checked + label {
+	color: var(--blue);
+	border-color: currentColor;
+}
+#experience input:focus-visible + label {
+	outline: 3px solid var(--blue);
+	outline-offset: 4px;
+}
+#experience article {
+	display: none;
+	order: 1;
+	flex-basis: 100%;
+}
+#experience input:checked + label + article {
+	display: grid;
+	grid-template-columns: 40% 54%;
+	justify-content: space-between;
+	align-items: center;
+}
+#experience h3 {
+	font-size: clamp(2.65rem, 5.1vw, 4.75rem);
+	letter-spacing: -0.06em;
+	margin: 0.6rem 0;
+}
+#experience article strong {
+	font-size: 1.2rem;
+	letter-spacing: -0.02em;
+	margin-bottom: 1.25rem;
+}
+.visual {
+	position: relative;
+	display: grid;
+	align-items: center;
+	aspect-ratio: 1.55;
+}
+/* The animated wrapper forms a new stacking context. Keep the same backdrop
+   for the chip’s multiply blend throughout the transition. */
+.visual:has(.print) {
+	isolation: isolate;
+	background: var(--career-bg);
+}
+.visual .print {
+	max-height: 100%;
+	width: 100%;
+	object-fit: contain;
+	position: absolute;
+	inset: 0;
+}
+
+.browser-shot img {
+	border-radius: 6px;
+	box-shadow: 0 15px 45px #16376318;
+}
+.insight {
+	background: #eef3ff;
+}
+.insight .block {
+	border: none;
+}
+.insight h2 {
+	margin-bottom: 2.4rem;
+}
+.lens {
+	align-items: center;
+	gap: 7%;
+}
+.lens h3 {
+	text-wrap: balance;
+	font-size: clamp(1.8rem, 3.15vw, 3rem);
+	letter-spacing: -0.045em;
+	margin-bottom: 1rem;
+}
+
+#writing {
+	border: 0;
+}
+.essays .cover {
+	overflow: hidden;
+	border-radius: 6px;
+}
+.split {
+	display: grid;
+	grid-template-columns: 33% 1fr;
+	gap: 3%;
+}
+.split h2 {
+	font-size: clamp(1.7rem, 2.75vw, 2.5rem);
+}
+.education p + p {
+	margin-top: 1rem;
+}
+.lens .product {
+	aspect-ratio: 1.35;
+	background:
+		linear-gradient(95deg, #09204108 20%, #081d43a8),
+		url('/cima/coach.webp') right 36% / 132% auto no-repeat;
+}
+.lens .screens {
+	justify-content: flex-end;
+	padding: 6% 7% 0 0;
+}
+.lens .screens img {
+	width: 40%;
+}
+
+@media (max-width: 1070px) {
+	.tools {
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+	}
+	.tools h3 {
+		margin: 0.65rem 0;
+	}
+	.lead {
+		grid-template-columns: 46% 54%;
+	}
+	.location {
+		font-size: 0.68rem;
+	}
+	#experience input:checked + label + article {
+		grid-template-columns: 44% 52%;
+	}
+	.visual,
+	.product {
+		aspect-ratio: 1.18;
+	}
+}
+@media (max-width: 880px) {
+	.lead {
+		grid-template-columns: 49% 51%;
+	}
+}
+@media (max-width: 730px) {
+	.lead {
+		grid-template-columns: 1fr;
+		gap: 2.25rem;
+		padding: 2.85rem 0 2.6rem;
+	}
+	h1.ts-title {
+		font-size: min(18.5vw, 6.3rem);
+		margin: 1rem 0 1.4rem -0.04em;
+	}
+	.role {
+		font-size: 0.96rem;
+	}
+	.lead > div + div {
+		max-width: 520px;
+	}
+	.location {
+		font-size: clamp(0.57rem, 2.72vw, 0.75rem);
+	}
+	.location span {
+		padding-left: 0.6rem;
+		margin-left: 0.15rem;
+	}
+	#experience {
+		gap: 1.4rem clamp(1rem, 5vw, 2rem);
+	}
+	#experience h2 {
+		width: 100%;
+		font-size: clamp(1.55rem, 6vw, 2rem);
+	}
+	#experience label {
+		font-size: clamp(0.87rem, 3.5vw, 1rem);
+	}
+	#experience input:checked + label + article {
+		grid-template-columns: 1fr;
+		gap: 1.4rem;
+	}
+	.visual,
+	.product {
+		aspect-ratio: 1.44;
+	}
+	.visual {
+		grid-row: 1;
+	}
+	.lens,
+	.split {
+		grid-template-columns: 1fr;
+		gap: 1.7rem;
+	}
+	.screens img {
+		width: 37%;
+	}
+	.pair,
+	.essays {
+		grid-template-columns: 1fr;
+	}
+	.section-head h2 {
+		font-size: clamp(1.55rem, 6vw, 2rem);
+	}
+
+	.pair {
+		gap: 2.4rem;
+	}
+	.pair strong {
+		margin-top: 0.9rem;
+	}
+	.pair .desc {
+		font-size: 1rem;
+	}
+	.pair .photo {
+		border-radius: 10px;
+	}
+	.section-head {
+		gap: 0.4rem;
+		margin-bottom: 1.5rem;
+	}
+	.section-head :is(button, a) {
+		font-size: 0.85rem;
+		gap: 0.33rem;
+	}
+	.work {
+		--top: 2rem;
+	}
+	.tools {
+		gap: 1.8rem 1.25rem;
+		margin-top: 2rem;
+	}
+	.tools p {
+		font-size: 0.94rem;
+	}
+	.tools h3 {
+		line-height: 1.25;
+		font-size: 1.13rem;
+	}
+	.essays {
+		row-gap: 1.8rem;
+	}
+}
+@media (max-width: 360px) {
+	.section-head h2,
+	#experience h2 {
+		font-size: 1.42rem;
+	}
+	.section-head :is(button, a) {
+		font-size: 0.8rem;
+	}
+	.tools {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* The page is always visible before hydration. Only animate the first approach. */
+@media (prefers-reduced-motion: no-preference) {
+	.lead .role,
+	.lead h1,
+	.lead .bio p,
+	.lead .actions,
+	.lead .location {
+		animation: rise 0.72s var(--ease-smooth) backwards;
+	}
+	.lead h1 {
+		animation-delay: 60ms;
+	}
+	.lead .bio p {
+		animation-delay: 130ms;
+	}
+	.lead .actions {
+		animation-delay: 190ms;
+	}
+	.lead .location {
+		animation-delay: 350ms;
+	}
+	.role::before {
+		animation: draw-rule 0.75s var(--ease-smooth);
+		transform-origin: left;
+	}
+	.canvas::after {
+		animation: register-print 1.1s var(--ease-smooth);
+	}
+	@supports (mask-image: linear-gradient(black, transparent)) {
+		.mountain {
+			mask-image: linear-gradient(112deg, black 40%, transparent 60%);
+			mask-size: 300% 100%;
+			animation: print-mountain 1.25s cubic-bezier(0.2, 0.65, 0.25, 1) backwards;
+		}
+	}
+	.entered .pair > a,
+	.entered .tools > div,
+	.entered .essays a,
+	.entered .lens,
+	.entered.education > *,
+	details[open] #other {
+		animation: rise 0.63s var(--ease-smooth) backwards;
+	}
+	.entered :is(.pair, .essays, .tools) > :nth-child(2) {
+		animation-delay: 80ms;
+	}
+	.entered .tools > :nth-child(3) {
+		animation-delay: 140ms;
+	}
+	.entered .tools > :nth-child(4) {
+		animation-delay: 200ms;
+	}
+	.entered .screens img {
+		animation: show-screen 0.78s var(--ease-smooth) 0.06s backwards;
+	}
+	.entered .screens img + img {
+		animation-delay: 0.17s;
+	}
+	#experience label {
+		transition:
+			color 0.2s,
+			border-color 0.2s;
+	}
+	#experience input:checked + label + article :is(.featured-job, .visual) {
+		animation: rise 0.43s var(--ease-smooth) backwards;
+	}
+	.allwork span,
+	.pair svg,
+	.section-head a svg,
+	.project-row span:last-child {
+		transition: transform 0.35s var(--ease-smooth);
+	}
+	details[open] .allwork span {
+		transform: rotate(45deg);
+	}
+	.pair .back,
+	.essays img {
+		transition:
+			transform 0.7s var(--ease-smooth),
+			opacity 0.4s;
+	}
+	.pair a:is(:hover, :focus-visible) .back,
+	.essays a:is(:hover, :focus-visible) img {
+		transform: scale(1.045);
+	}
+	.pair a:hover svg,
+	.section-head a:hover svg,
+	.project-row:hover span:last-child {
+		transform: translate(3px, -3px);
+	}
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+}
+@keyframes draw-rule {
+	from {
+		transform: scaleX(0);
+	}
+}
+@keyframes register-print {
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+}
+@keyframes print-mountain {
+	from {
+		mask-position: 100% 0;
+		transform: translateY(9px);
+	}
+	to {
+		mask-position: 0 0;
+		transform: translateY(0);
+	}
+}
+@keyframes show-screen {
+	from {
+		opacity: 0;
+		transform: translateY(18%);
+	}
+}

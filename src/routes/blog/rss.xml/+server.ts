@@ -1,11 +1,10 @@
 import { getPublishedPosts } from '$lib/blog';
-import { siteUrl, personalInfo } from '$lib/constants';
+import { siteUrl, personalInfo, meta } from '$lib/constants';
 
 export const prerender = true;
 
-const FEED_TITLE = 'Santiago Vazquez — Blog';
-const FEED_DESCRIPTION =
-	'Notes and news on full-stack engineering, SvelteKit, serverless architecture, AI, and building products that scale.';
+const FEED_TITLE = 'Santiago Vázquez — Writing';
+const FEED_DESCRIPTION = meta.writing;
 
 // Escape characters that are illegal in XML text/CDATA-free contexts.
 function escapeXml(value: string): string {

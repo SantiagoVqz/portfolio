@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { browser } from '$app/environment';
 	import { projects } from '$lib/constants';
 
@@ -13,15 +12,15 @@
 
 	let { id, title, animate = true }: Props = $props();
 
-	let svgEl = $state<SVGSVGElement>();
 
 	// Same figure number the project carries on the home sheet + case study.
 	const fig = $derived(projects.findIndex((p) => p.id === id) + 1);
 
 	const captions: Record<string, string> = {
 		echo: 'civic AI assistant',
-		knot: 'wedding SaaS',
-		piggy: 'personal finance',
+		knot: 'wedding planner',
+		level8: 'player app',
+		coppel: 'warehouse picking',
 		'cityfront-portal': 'resident portal',
 		'cityfront-311': 'multi-tenant 311',
 		'cityfront-mobile': 'field reporting',
@@ -30,14 +29,13 @@
 		tonta: 'product studio'
 	};
 
-	onMount(() => {
-		if (!browser || !animate || !svgEl) return;
+	function illustrate(el: SVGSVGElement) {
+		if (!browser || !animate) return;
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 		let io: IntersectionObserver | null = null;
 		let killed = false;
 		let tl: gsap.core.Timeline | null = null;
-		const el = svgEl;
 
 		(async () => {
 			const { gsap } = await import('gsap');
@@ -83,12 +81,12 @@
 			io?.disconnect();
 			tl?.kill();
 		};
-	});
+	}
 </script>
 
 <!-- Spot illustration — same ink-on-paper sketch grammar as the schematics -->
 <svg
-	bind:this={svgEl}
+	{@attach illustrate}
 	viewBox="0 0 480 300"
 	class="illustration"
 	role="img"
@@ -155,32 +153,14 @@
 				<line x1="287" y1="97" x2="297" y2="97" class="ill-spark" />
 			</g>
 		</g>
-	{:else if id === 'piggy'}
-		<!-- Piggy bank + coin -->
-		<g>
-			<!-- Body -->
-			<ellipse cx="245" cy="176" rx="86" ry="60" class="ill-s" pathLength="100" />
-			<!-- Snout -->
-			<ellipse cx="152" cy="172" rx="15" ry="20" class="ill-s" pathLength="100" />
-			<circle cx="149" cy="166" r="1.8" class="ill-f ill-ink-dot" />
-			<circle cx="149" cy="178" r="1.8" class="ill-f ill-ink-dot" />
-			<!-- Ear -->
-			<path d="M 198 122 L 208 100 L 226 116" class="ill-s" pathLength="100" />
-			<!-- Eye -->
-			<circle cx="192" cy="150" r="3" class="ill-f ill-ink-dot" />
-			<!-- Legs -->
-			<line x1="196" y1="232" x2="196" y2="254" class="ill-s" pathLength="100" />
-			<line x1="226" y1="236" x2="226" y2="256" class="ill-s" pathLength="100" />
-			<line x1="266" y1="236" x2="266" y2="256" class="ill-s" pathLength="100" />
-			<line x1="296" y1="232" x2="296" y2="254" class="ill-s" pathLength="100" />
-			<!-- Tail -->
-			<path d="M 330 166 Q 348 158 344 144 Q 340 132 328 138" class="ill-s ill-thin" pathLength="100" />
-			<!-- Coin slot -->
-			<path d="M 226 120 Q 246 114 266 120" class="ill-s" pathLength="100" />
-			<!-- Coin -->
-			<circle cx="248" cy="80" r="19" class="ill-s ill-clay" pathLength="100" />
-			<line x1="248" y1="70" x2="248" y2="90" class="ill-s ill-thin ill-clay" pathLength="100" />
-		</g>
+	{:else if id === 'coppel'}
+		<!-- Shelf locations and the light above the next item -->
+		<path d="M110 236V74H370V236M110 154H370M110 230H370" class="ill-s" pathLength="100" />
+		{#each [128, 214, 300] as x (x)}
+			<rect {x} y="108" width="52" height="46" class="ill-s" pathLength="100" />
+			<rect {x} y="184" width="52" height="46" class="ill-s" pathLength="100" />
+		{/each}
+		<circle cx="240" cy="90" r="7" class="ill-f ill-dot" />
 	{:else if id === 'cityfront-portal'}
 		<!-- Map pin over a street grid -->
 		<g>
@@ -219,7 +199,7 @@
 			<path d="M 366 118 A 22 22 0 0 1 388 140" class="ill-s ill-sage" pathLength="100" />
 			<path d="M 372 100 A 40 40 0 0 1 406 140" class="ill-s ill-sage" pathLength="100" />
 		</g>
-	{:else if id === 'cityfront-mobile'}
+	{:else if id === 'cityfront-mobile' || id === 'level8'}
 		<!-- Phone with a pin on screen, in motion -->
 		<g>
 			<!-- Motion dashes -->
@@ -229,16 +209,21 @@
 			<!-- Phone -->
 			<rect x="196" y="58" width="116" height="196" rx="20" class="ill-s" pathLength="100" />
 			<line x1="234" y1="238" x2="274" y2="238" class="ill-s ill-thin" pathLength="100" />
-			<!-- Map lines on screen -->
-			<line x1="212" y1="120" x2="296" y2="120" class="ill-s ill-thin ill-sage" pathLength="100" />
-			<line x1="238" y1="80" x2="238" y2="216" class="ill-s ill-thin ill-sage" pathLength="100" />
-			<!-- Pin -->
-			<path
-				d="M 262 118 C 250 118 244 127 244 136 C 244 148 262 168 262 168 C 262 168 280 148 280 136 C 280 127 274 118 262 118 Z"
-				class="ill-s ill-clay"
-				pathLength="100"
-			/>
-			<circle cx="262" cy="136" r="5" class="ill-f ill-dot" />
+			{#if id === 'level8'}
+				<path d="M210 182L232 153L249 165L294 112" class="ill-s ill-clay" pathLength="100" />
+				<path d="M210 202H294M210 92H266" class="ill-s ill-thin ill-sage" pathLength="100" />
+			{:else}
+				<!-- Map lines on screen -->
+				<line x1="212" y1="120" x2="296" y2="120" class="ill-s ill-thin ill-sage" pathLength="100" />
+				<line x1="238" y1="80" x2="238" y2="216" class="ill-s ill-thin ill-sage" pathLength="100" />
+				<!-- Pin -->
+				<path
+					d="M 262 118 C 250 118 244 127 244 136 C 244 148 262 168 262 168 C 262 168 280 148 280 136 C 280 127 274 118 262 118 Z"
+					class="ill-s ill-clay"
+					pathLength="100"
+				/>
+				<circle cx="262" cy="136" r="5" class="ill-f ill-dot" />
+			{/if}
 			<!-- Signal -->
 			<path d="M 330 84 A 18 18 0 0 1 348 102" class="ill-s ill-sage" pathLength="100" />
 			<path d="M 336 68 A 34 34 0 0 1 364 102" class="ill-s ill-sage" pathLength="100" />
@@ -366,10 +351,6 @@
 
 	.ill-dot {
 		fill: var(--color-accent);
-	}
-
-	.ill-ink-dot {
-		fill: color-mix(in srgb, var(--color-ink) 74%, transparent);
 	}
 
 	.ill-spark {
