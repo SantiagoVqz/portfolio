@@ -108,7 +108,6 @@
 		'Mexico',
 		personalInfo.name
 	]}
-	image="/memoji.png"
 	jsonLd={homeJsonLd}
 />
 
