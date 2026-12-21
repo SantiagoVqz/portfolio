@@ -21,9 +21,7 @@
 	const url = $derived(`${siteUrl}/blog/${post.slug}`);
 	const author = $derived(post.author ?? personalInfo.name);
 
-	// Social share image: an explicit cover wins, otherwise the auto-generated
-	// per-post card at /blog/[slug]/og.png.
-	const ogImage = $derived(post.cover ?? `/blog/${post.slug}/og.png`);
+	const ogImage = $derived(`/blog/${post.slug}/og.png`);
 
 	const dateFmtShort = new Intl.DateTimeFormat('en-US', {
 		month: 'short',
@@ -42,7 +40,7 @@
 		dateModified: post.updated ?? post.date,
 		author: { '@type': 'Person', name: author, url: siteUrl },
 		publisher: { '@type': 'Person', name: personalInfo.name, url: siteUrl },
-		image: new URL(ogImage, siteUrl).href,
+		image: new URL(post.cover ?? ogImage, siteUrl).href,
 		keywords: post.keywords.join(', '),
 		url,
 		mainEntityOfPage: { '@type': 'WebPage', '@id': url }
