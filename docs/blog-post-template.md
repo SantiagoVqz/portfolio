@@ -64,7 +64,7 @@ Close with the takeaway.
 | `date`        | yes      | `'YYYY-MM-DD'`, quoted. Controls sort order and the displayed date.                                                              |
 | `keywords`    | yes      | 3–5 tags. Power the tag filter, topic chips, and related-post matching. Reuse existing tags where they fit so posts cross-link.  |
 | `author`      | no       | Defaults to the site owner; set only to override.                                                                                |
-| `cover`       | no       | `/blog/img.png` (served from `static/`) for a custom social image. Omit to auto-generate one at `/blog/<slug>/og.png`.           |
+| `cover`       | no       | `/blog/img.png` (served from `static/`) shown at the top of the post. The share card is always auto-generated.                   |
 | `coverAlt`    | no       | Alt text. Required if `cover` is set.                                                                                            |
 | `updated`     | no       | `'YYYY-MM-DD'` of the last meaningful edit. Adds an "Updated" label and sets `dateModified` in structured data.                  |
 | `draft`       | no       | `true` hides the post everywhere (site, sitemap, RSS). Defaults to `false`.                                                       |
