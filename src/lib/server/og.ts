@@ -2,63 +2,93 @@
  * Server-only Open Graph image generation.
  *
  * Renders a 1200×630 social share card per blog post with Satori (HTML/CSS →
- * SVG) and rasterises it to PNG with resvg. Fonts are bundled in
- * `src/lib/server/fonts` and loaded through SvelteKit's `read()` so they're
- * included in the build and resolved correctly during prerendering.
+ * SVG) and rasterises it to PNG with resvg. Fonts and the mountain print are
+ * loaded through SvelteKit's `read()` so they're included in the build and
+ * resolved correctly during prerendering.
  */
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { read } from '$app/server';
-import frauncesUrl from './fonts/Fraunces-600.ttf?url';
-import dmMonoUrl from './fonts/DMMono-400.ttf?url';
+// Satori can't read woff2 or variable fonts, so these are fixed-weight copies of the site fonts.
+import instrumentSansUrl from './fonts/InstrumentSans-610.ttf?url';
+import manropeUrl from './fonts/Manrope-600.ttf?url';
+import mountainUrl from './monterrey.png?url';
 
 // Design tokens, mirrored from layout.css so the card matches the site.
-const PAPER = '#FDFCF8';
-const INK = '#36322F';
-const CLAY = '#CC8B65';
+const BG = '#fbfbfa';
+const INK = '#12151a';
+const MUTED = '#48505e';
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 
+const LOGO = `data:image/svg+xml,${encodeURIComponent(
+	`<svg xmlns="http://www.w3.org/2000/svg" width="104" height="55" viewBox="0 3 64 34"><path d="M31 7H14C4 7 4 20 13 20H22C31 20 31 33 21 33H3M28 3L42 34L58 3" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><circle cx="57" cy="32" r="4.6" fill="#204cf4"/></svg>`
+)}`;
+
 type SatoriNode = {
 	type: string;
-	props: { style?: Record<string, unknown>; children?: SatoriNode | SatoriNode[] | string };
+	props: Record<string, unknown> & { children?: SatoriNode | SatoriNode[] | string };
 };
 
 const el = (
-	type: string,
 	style: Record<string, unknown>,
-	children?: SatoriNode | SatoriNode[] | string
-): SatoriNode => ({ type, props: { style, children } });
+	children: SatoriNode | SatoriNode[] | string
+): SatoriNode => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
 
-let fontsPromise: ReturnType<typeof loadFonts> | null = null;
+const img = (
+	src: string,
+	width: number,
+	height: number,
+	style: Record<string, unknown> = {}
+): SatoriNode => ({ type: 'img', props: { src, width, height, style } });
 
-async function loadFonts() {
-	const [fraunces, dmMono] = await Promise.all([
-		read(frauncesUrl).arrayBuffer(),
-		read(dmMonoUrl).arrayBuffer()
-	]);
-	return [
-		{ name: 'Fraunces', data: fraunces, weight: 600 as const, style: 'normal' as const },
-		{ name: 'DM Mono', data: dmMono, weight: 400 as const, style: 'normal' as const }
-	];
+function wrap(text: string, maxChars: number): string[] {
+	const lines: string[] = [];
+	for (const word of text.split(/\s+/)) {
+		const last = lines.at(-1);
+		if (last && last.length + 1 + word.length <= maxChars) lines[lines.length - 1] += ` ${word}`;
+		else lines.push(word);
+	}
+	return lines;
+}
+
+function balancedLines(text: string, maxChars: number): string[] {
+	const { length } = wrap(text, maxChars);
+	while (maxChars > 1 && wrap(text, maxChars - 1).length === length) maxChars--;
+	return wrap(text, maxChars);
+}
+
+let assetsPromise: ReturnType<typeof loadAssets> | null = null;
+
+async function loadAssets() {
+	const [instrumentSans, manrope, mountain] = await Promise.all(
+		[instrumentSansUrl, manropeUrl, mountainUrl].map((url) => read(url).arrayBuffer())
+	);
+	return {
+		fonts: [
+			{ name: 'Instrument Sans', data: instrumentSans, weight: 600 as const },
+			{ name: 'Manrope', data: manrope, weight: 600 as const }
+		],
+		mountain: `data:image/png;base64,${Buffer.from(mountain).toString('base64')}`
+	};
 }
 
 export interface OgOptions {
 	title: string;
 	date: string;
 	readingTime: number;
-	tags?: string[];
 }
 
-export async function renderOgImage({
-	title,
-	date,
-	readingTime,
-	tags = []
-}: OgOptions): Promise<Buffer> {
-	fontsPromise ??= loadFonts();
-	const fonts = await fontsPromise;
+export async function renderOgImage({ title, date, readingTime }: OgOptions): Promise<Buffer> {
+	assetsPromise ??= loadAssets();
+	const { fonts, mountain } = await assetsPromise;
+
+	const long = title.length > 40;
+	// Satori ignores kerning when spacing words, so each line is one unbroken run.
+	const titleLines = balancedLines(title, long ? 28 : 23).map((line) =>
+		el({}, line.replaceAll(' ', '\u00a0'))
+	);
 
 	const dateLabel = new Intl.DateTimeFormat('en-US', {
 		year: 'numeric',
@@ -68,76 +98,38 @@ export async function renderOgImage({
 	}).format(new Date(date));
 
 	const tree = el(
-		'div',
 		{
 			width: '100%',
 			height: '100%',
-			display: 'flex',
 			flexDirection: 'column',
 			justifyContent: 'space-between',
-			background: PAPER,
-			padding: '72px 80px',
-			fontFamily: 'DM Mono',
-			borderLeft: `16px solid ${CLAY}`
+			background: BG,
+			padding: '64px 72px',
+			fontFamily: 'Manrope',
+			fontSize: '30px',
+			color: MUTED
 		},
 		[
-			// Kicker
-			el(
-				'div',
-				{
-					display: 'flex',
-					fontSize: '24px',
-					letterSpacing: '4px',
-					textTransform: 'uppercase',
-					color: CLAY
-				},
-				'Santiago Vázquez · Writing'
-			),
-			// Title
-			el(
-				'div',
-				{
-					display: 'flex',
-					fontFamily: 'Fraunces',
-					fontSize: title.length > 60 ? '64px' : '78px',
-					lineHeight: 1.05,
-					color: INK,
-					maxWidth: '960px'
-				},
-				title
-			),
-			// Footer: meta + tags
-			el(
-				'div',
-				{
-					display: 'flex',
-					alignItems: 'center',
-					justifyContent: 'space-between',
-					fontSize: '24px',
-					color: INK,
-					opacity: 0.65
-				},
-				[
-					el('div', { display: 'flex' }, `${dateLabel}  ·  ${readingTime} min read`),
-					el(
-						'div',
-						{ display: 'flex', gap: '12px' },
-						tags.slice(0, 3).map((tag) =>
-							el(
-								'div',
-								{
-									display: 'flex',
-									border: `1px solid ${INK}`,
-									borderRadius: '999px',
-									padding: '6px 18px',
-									fontSize: '20px'
-								},
-								tag
-							)
-						)
-					)
-				]
-			)
+			img(mountain, 680, 408, { position: 'absolute', right: -40, bottom: -90 }),
+			el({ flexDirection: 'column' }, [
+				el({ alignItems: 'center', justifyContent: 'space-between' }, [
+					img(LOGO, 104, 55),
+					el({}, 'Writing')
+				]),
+				el(
+					{
+						flexDirection: 'column',
+						marginTop: '52px',
+						fontFamily: 'Instrument Sans',
+						fontSize: long ? '78px' : '94px',
+						lineHeight: 1,
+						letterSpacing: '-0.035em',
+						color: INK
+					},
+					titleLines
+				)
+			]),
+			el({}, `${dateLabel} · ${readingTime} min read`)
 		]
 	);
 

@@ -16,8 +16,7 @@ export async function GET({ params }) {
 	const png = await renderOgImage({
 		title: post.title,
 		date: post.date,
-		readingTime: post.readingTime,
-		tags: post.keywords
+		readingTime: post.readingTime
 	});
 
 	return new Response(new Uint8Array(png), {
