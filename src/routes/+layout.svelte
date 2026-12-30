@@ -25,7 +25,17 @@
 	function dismiss() {
 		if (page.state.projectId) history.back();
 	}
+	// Browsers count Escape as keyboard navigation and would show focus rings to mouse users.
+	function trackKeyboard(event: KeyboardEvent) {
+		if (event.key === 'Tab' || event.key === 'Enter')
+			delete document.documentElement.dataset.pointer;
+	}
 </script>
+
+<svelte:document
+	onpointerdown={() => (document.documentElement.dataset.pointer = '')}
+	onkeydown={trackKeyboard}
+/>
 
 <svelte:head>
 	<link rel="icon" href={asset('/favicon.ico')} sizes="48x48" />

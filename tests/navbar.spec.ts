@@ -168,3 +168,26 @@ test('section entrances and contact respect motion preferences', async ({ page }
 	await card.getByRole('button', { name: 'Close contact card' }).click();
 	await expect(card).toBeHidden();
 });
+
+test('focus rings follow the keyboard, not Escape after a click', async ({ page }) => {
+	await page.goto(base, { waitUntil: 'networkidle' });
+	const row = page.locator('a[href="/work/knot"]').first();
+	const close = page.getByRole('button', { name: 'Close case study' });
+
+	await row.click();
+	await expect(close).toBeFocused();
+	await page.keyboard.press('Escape');
+	await expect(row).toBeFocused();
+	await expect(row).toHaveCSS('outline-style', 'none');
+	await row.click();
+	await expect(close).toBeFocused();
+	await expect(close).toHaveCSS('outline-style', 'none');
+
+	await page.keyboard.press('Tab');
+	await page.keyboard.press('Shift+Tab');
+	await expect(close).toBeFocused();
+	await expect(close).toHaveCSS('outline-style', 'solid');
+	await page.keyboard.press('Enter');
+	await expect(row).toBeFocused();
+	await expect(row).toHaveCSS('outline-style', 'solid');
+});
