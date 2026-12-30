@@ -72,6 +72,9 @@ button:hover {
 	outline: 3px solid var(--blue);
 	outline-offset: 4px;
 }
+:root[data-pointer] :focus-visible {
+	outline: none;
+}
 .closing :focus-visible {
 	outline-color: white;
 }
